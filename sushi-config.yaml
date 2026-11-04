@@ -35,6 +35,7 @@ parameters:
   shownav: true
   term-params-in-artifacts: true
   pin-canonicals: pin-multiples
+  old-artifacts: true
 
 dependencies:
   hl7.fhir.us.core:
