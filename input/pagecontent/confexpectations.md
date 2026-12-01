@@ -18,16 +18,17 @@ The FHIR specification makes it clear that when profiling another profile, a Mus
   
 §conf-2^dtr-client,dtr-server^exchange:Da Vinci DTR implementations **SHALL** conform to the [HRex]({{site.data.fhir.ver.hrex}}/conformance.html#mustsupport) and [US Core]({{site.data.fhir.ver.uscore7}}/must-support.html) Guidance where applicable.§
   
-§conf-3^dtr-client^ui:DTR apps and EHRs that take on DTR app responsibility **SHALL** be able to render Questionnaires and QuestionnaireResponses.§ §conf-4^dtr-client^ui:DTR clients **MAY** adjust which client components expose which Questionnaire items, which Questionnaire items are exposed to which users and how those items are exposed as appropriate for the workflow so long as they retain the ability to render all `mustSupport` elements at least in some places within their client system(s).§  §conf-5?^dtr-client^ui:Specifically, apps and EHRs acting as form fillers **SHALL** be able to display:§
+<a name="FHIR-59500"> </a>§conf-3^dtr-client^ui:DTR apps, and EHRs that take on DTR app responsibility, **SHALL** be able to render Questionnaires and QuestionnaireResponses, specifically all elements flagged as `mustSupport`, and display:§
 * `QuestionnaireResponse.questionnaire.questionnaireDisplay`/`Questionnaire.title`
 * `QuestionnaireResponse.authored`
 * `QuestionnaireResponse.author.resolve().name`
-* `QuestionnaireResponse.source.resolve().name`
 * `QuestionnaireResponse.item.text`
 * `QuestionnaireResponse.item.value` - all data types
 * The same for all nested items
 
-§conf-6^dtr-client^ui:They **SHALL** also handle all mustSupport elements within the Questionnaire profile and provide visual cues where those elements impact expected user action (e.g., required answers, need for signatures, etc.)§
+§conf-6^dtr-client^ui:They **SHALL** also handle all mustSupport elements within the Questionnaire profile in accordance to the expectations declared in the [HRex Must Support]({{site.data.fhir.ver.hrex}}/conformance.html#mustsupport) guidance and provide visual cues where those elements impact expected user action (e.g., required answers, need for signatures, etc.)§
+
+§conf-4^dtr-client^ui:DTR clients **MAY** adjust which client components expose which Questionnaire items, which Questionnaire items are exposed to which users and how those items are exposed as appropriate for the workflow.§
   
 §conf-7^dtr-client^ui:Those same systems **SHOULD** be able to display `QuestionnaireResponse.item.itemMedia`§
 
