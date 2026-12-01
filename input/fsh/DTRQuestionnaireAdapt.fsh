@@ -18,3 +18,5 @@ NOTE: This profile does not realistically need the `questionnaireAdaptive` exten
 * extension[questionnaireAdaptive].value[x] only url
 * derivedFrom 1..* MS
 * item.enableWhen MS
+* item.extension contains http://hl7.org/fhir/us/davinci-dtr/StructureDefinition/containedReference named containedReference 0..1 MS
+* item.extension[containedReference] ^short = "Contain the reference?"
