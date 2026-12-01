@@ -64,7 +64,7 @@ Initial setup of connectivity between client and payer will have a manual compon
 
 (Also see [Authenticating DTR client to payer API](specification.html#authenticating-dtr-client-to-payer-api))
 
-§spec-9^dtr-client,dtr-server^business:Even after an application has been successfully registered, payers and EHRs **SHOULD** monitor the application behavior and **MAY** suspend an application's access if it is suspected of malicious behavior.§
+<a name="FHIR-56078"> </a>§spec-9^dtr-client,dtr-server^business:Even after an application has been successfully registered, payers and DTR client organizations **SHOULD** monitor the application behavior and might suspend an application's access if it is suspected of malicious or inappropriate behavior.§
 
 <div markdown="1" class="notebox">
   <table style="border: none; margin-bottom: 0px;">
