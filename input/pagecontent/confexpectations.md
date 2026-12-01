@@ -22,7 +22,6 @@ The FHIR specification makes it clear that when profiling another profile, a Mus
 * `QuestionnaireResponse.questionnaire.questionnaireDisplay`/`Questionnaire.title`
 * `QuestionnaireResponse.authored`
 * `QuestionnaireResponse.author.resolve().name`
-* `QuestionnaireResponse.source.resolve().name`
 * `QuestionnaireResponse.item.text`
 * `QuestionnaireResponse.item.value` - all data types
 * The same for all nested items
