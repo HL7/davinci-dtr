@@ -733,7 +733,7 @@ Once DTR has written a QuestionnaireResponse to the DTR Client and updated the `
   <table style="border: none; margin-bottom: 0px;">
     <tr><td style="width: 72px; border: none"><img src="Note.png" style="float: left; width:18px; height:18px; margin: 0px;">&nbsp;<b><span style="color:maroon;">NOTE:</span></b></td>
       <td style="border: none"> 
-Only those resources directly referenced in the QuestionnaireResponse are included. If further references from a referenced resource are desired, the designer of the Questionnaire must ensure that these are also included as answers (possibly as hidden answers automatically populated by CQL within the Questionnaire).
+Only those resources directly referenced in the QuestionnaireResponse are included. If further references from a referenced resource are desired, the designer of the Questionnaire must ensure that these are also included as answers (possibly as read-only child answers automatically populated by CQL within the Questionnaire).  <a name="FHIR-58282"> </a>These need to be read-only rather than hidden to ensure clinicians are aware of all data being shared with the payer.
       </td></tr>
   </table>
 </div><br>
