@@ -12,8 +12,16 @@ Description:    "Enforces DTR requirements on a completed or partially completed
 * ^status = #active
 * ^date = "2025-07-02T01:22:45+00:00"
 
-* contained 1..1 MS 
-* contained only DTRQuestionnaireAdapt
+* contained 1..* MS 
+// * contained only DTRQuestionnaireAdapt
+
+* contained ^slicing.discriminator[0].type = #value
+* contained ^slicing.discriminator[=].path = "type"
+* contained ^slicing.rules = #open
+* contained contains
+    Questionnaire 1..1 MS 
+* contained[Questionnaire] only DTRQuestionnaireAdapt
+
 
 * questionnaire ^type.aggregation = #contained
 

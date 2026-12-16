@@ -15,16 +15,23 @@ If both orders and a context id are present, then the context id can be used to 
 * parameter contains 
 	  coverage 1..1 MS and
     order 0..* MS and
+    referenced 0..* MS and
     questionnaire 0..* MS and
 	  context 0..1 MS and
 	  changedsince 0..1 MS
 * parameter[coverage].name = "coverage"
 * parameter[coverage].resource 1..1 MS
 * parameter[coverage].resource only $CRDCoverage
+
 * parameter[order].name = "order"
 * parameter[order].resource 1..1 MS
 * parameter[order].resource only $CRDAppointmentBase or $CRDEncounter or $CRDCommunicationRequest or $CRDDeviceRequest or $CRDMedicationRequest or $CRDNutritionOrder or $CRDServiceRequest or SupplyRequest or $CRDVisionPrescription
 * parameter[order].resource ^short = "One or more Order resource instances, e.g., DeviceRequest, ServiceRequest, MedicationRequest, ... Encounter, Appointment, or prior-auth Claim, etc."
+
+* parameter[referenced].name = "referenced"
+* parameter[referenced].resource 1..1 MS
+* parameter[referenced].resource ^short = "Order-related referenced resources which are necessary to support stand-alone launch – specifically the Patient, requester, performer and location-related resources. (SHALL NOT include resources from `supportingInformation`)."
+
 * parameter[questionnaire].name = "questionnaire"
 * parameter[questionnaire].value[x] 1..1 MS
 * parameter[questionnaire].value[x] only canonical
@@ -34,6 +41,7 @@ If both orders and a context id are present, then the context id can be used to 
 * parameter[context] ^short = "CRD, CDex, or PAS-provided context"
 * parameter[context].value[x] 1..1 MS
 * parameter[context].value[x] only string
+
 * parameter[changedsince].name = "changedsince"
 * parameter[changedsince] ^short = "When the Questionnaire package was last retrieved"
 * parameter[changedsince].value[x] 1..1 MS

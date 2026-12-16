@@ -79,10 +79,10 @@ Description: "Provides an alternate expression containing the compiled JSON ELM 
 Extension: ContainedReference
 Id: containedReference
 Title: "Contained Reference"
-Description: "Indicates that when filling a QuestionnaireResponse and selecting a reference, that the referenced resource should be included as a 'contained' resource within the QuestionnaireResponse"
+Description: "Indicates that when filling a QuestionnaireResponse and selecting a reference, that the referenced resource should be included as a 'contained' resource within the Questionnaire.item"
 * ^status = #active
 * ^context[0].type = #element
-* ^context[=].expression = "QuestionnaireResponse.item.answer" //.value is Reference"
+* ^context[=].expression = "Questionnaire.item" 
 * value[x] ^short = "Contain the reference?"
 * value[x] 1..1
 * value[x] only boolean

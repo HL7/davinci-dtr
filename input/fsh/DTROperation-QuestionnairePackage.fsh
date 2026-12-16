@@ -99,6 +99,13 @@ If a payer is in a situation where they have historically had 'conditional' form
 * parameter[=].extension[+].url = "http://hl7.org/fhir/StructureDefinition/operationdefinition-allowed-type"
 * parameter[=].extension[=].valueUri = #VisionPrescription
 
+* parameter[+].name = #referenced
+* parameter[=].use = #in
+* parameter[=].min = 0
+* parameter[=].max = "*"
+* parameter[=].documentation = "Order-related referenced resources which are necessary to support stand-alone launch – specifically the Patient, requester, performer and location-related resources. (SHALL NOT include resources from `supportingInformation`)."
+* parameter[=].type = #Resource
+
 * parameter[+].name = #questionnaire
 * parameter[=].use = #in
 * parameter[=].min = 0
