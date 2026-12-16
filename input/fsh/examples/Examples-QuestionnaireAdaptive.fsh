@@ -3,7 +3,6 @@ Instance: home-o2-adaptive-questionnaire
 InstanceOf: dtr-questionnaire-adapt
 Usage: #inline
 Description: "An example Adaptive questionnaire for Home Oxygen Therapy."
-* url = "http://example.com/fhir/questionnaire"
 * name = "HomeOxygenTherapyAdaptiveQuestionnaire"
 * title = "Adaptive Home Oxygen Therapy Order Template"
 * status = #draft
