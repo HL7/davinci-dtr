@@ -1,4 +1,4 @@
-<link rel="stylesheet" type="text/css" href="formatting.css" />
+<link rel="stylesheet" type="text/css" href="formatting.css" markdown="1"/>
 
 ### Overview
 This page is organized into several sections reflecting the various steps involved in implementing DTR.  These steps are organized in roughly the order they would typically occur, though some variation in order is possible.
@@ -42,7 +42,7 @@ It is more efficient if mappings can be shared across payers and providers. This
 
 EHRs have the option of delivering DTR functionality internally or leveraging a DTR [SMART on FHIR Application](https://www.hl7.org/fhir/smart-app-launch/) (SMART App) that handles the primary data capture and population functions of the DTR process.  Such SMART applications may be developed by the EHR vendors, by payers, or by third parties.
 
-DTR apps are expected to be technically able to run against any EHR and work with any payer. §spec-2^dtr-client^business:This means that EHRs are free to choose which app they prefer and **MAY** switch apps as they see fit.§  However, for a DTR app to be used it needs to be trusted appropriately to manage access to personal health information by the EHRs and payers. EHRs that leverage DTR SMART apps will choose which DTR apps they will trust and support.  §spec-3?^dtr-client^business:In some cases, an EHR **MAY** opt to support multiple DTR SMART apps.§  If so, the EHR will be responsible for determining which app is used in which circumstances.
+DTR apps are expected to be technically able to run against any EHR and work with any payer. This means that EHRs are free to choose which app they prefer and might switch apps as they see fit.  However, for a DTR app to be used it needs to be trusted appropriately to manage access to personal health information by the EHRs and payers. EHRs that leverage DTR SMART apps will choose which DTR apps they will trust and support.  In some cases, an EHR might choose to support multiple DTR SMART apps.  If so, the EHR will be responsible for determining which app is used in which circumstances.
 
 SMART on FHIR defines the basic expectations for an EHR to [register a SMART app](https://www.hl7.org/fhir/smart-app-launch/app-launch.html#register-app-with-ehr).  Most EHRs and organizations impose additional registration expectations.  DTR imposes an additional expectation as part of the app registration process, which is discussed in more detail in the [Determination of Payers Supported by a DTR App](specification.html#determination-of-payers-supported-by-a-dtr-app) section of this specification.
 
@@ -53,18 +53,22 @@ SMART on FHIR defines the basic expectations for an EHR to [register a SMART app
 
 Initial setup of connectivity between client and payer will have a manual component to establish security credentials and a trust relationship (unless both parties are part of a shared trust network).  Dynamic endpoint discovery allows for the potential to use different endpoints for the [`$questionnaire-package`](OperationDefinition-questionnaire-package.html) operation over time without changing security credential or legal agreement expectations.
 
-§spec-5^dtr-server^processing:Payers **MAY** have multiple back-end functions that handle different types of decision support and/or different types of services.§ §spec-6^dtr-server^exchange:However, for the purpose of DTR conformance, payers **SHALL** have a single endpoint (managed by themselves or a delegate) that can handle responding to all DTR service calls.§
+Payers might have multiple back-end functions that handle different types of decision support and/or different types of services. §spec-6^dtr-server^exchange:However, for the purpose of DTR conformance, payers **SHALL** have a single endpoint (managed by themselves or a delegate) that can handle responding to all DTR service calls.§
 
-§spec-7^dtr-client,dtr-server^business:This registration process **SHALL** ensure that the DTR app or Full EHR (i.e., Native App):§
+§§spec-7^dtr-client,dtr-server^business:This registration process **SHALL** ensure that the DTR app or Full EHR (i.e., Native App):^
+  
+This registration process **SHALL** ensure that the DTR app or Full EHR (i.e., Native App):
 * Is 'trusted' by the payer to deal with patient-identifiable data (i.e., There is a BAA, or its equivalent, in place between the Payer and the application vendor).
 * Knows the relevant endpoint to use for the payer to access the [`$questionnaire-package`](OperationDefinition-questionnaire-package.html) operation.
 * Has communicated the public keys to enable [SMART on FHIR Backend Services](https://www.hl7.org/fhir/smart-app-launch/backend-services.html).
-  
+
+§§
+
 §spec-8^dtr-client,dtr-server^exchange:Implementers of this IG **SHOULD** support the [endpoint discovery]({{site.data.fhir.ver.hrex}}/endpoint-discovery.html) mechanism defined in the HRex specification to allow discovery of the endpoints used in this IG - specifically the [`$questionnaire-package`](OperationDefinition-questionnaire-package.html) operation endpoint used to retrieve the Questionnaires and associated libraries, value sets, etc. to be completed.§  
 
 (Also see [Authenticating DTR client to payer API](specification.html#authenticating-dtr-client-to-payer-api))
 
-§spec-9^dtr-client,dtr-server^business:Even after an application has been successfully registered, payers and EHRs **SHOULD** monitor the application behavior and **MAY** suspend an application's access if it is suspected of malicious behavior.§
+§spec-9^dtr-client,dtr-server^business:Even after an application has been successfully registered, payers and DTR client organizations **SHOULD** monitor the application behavior and might suspend an application's access if it is suspected of malicious or inappropriate behavior.§
 
 <div markdown="1" class="notebox">
   <table style="border: none; margin-bottom: 0px;">
@@ -93,7 +97,7 @@ The Questionnaire resource is used to represent the information needs that provi
 * How to automatically fill in answers to some of the questions based on data already available from the EHR
 * Etc.
 
-The base Questionnaire resource defines some of these capabilities.  However, to allow specifying all the expectations needed to meet payer requirements for data collection forms, additional extensions are necessary.  DTR leverages the extended Questionnaire capabilities defined in the [Structured Data Capture (SDC) implementation guide](http://hl7.org/fhir/uv/sdc/STU3/) to define the complete set of functionality necessary to support data capture for payer purposes.  
+The base Questionnaire resource defines some of these capabilities.  However, to allow specifying all the expectations needed to meet payer requirements for data collection forms, additional extensions are necessary.  DTR leverages the extended Questionnaire capabilities defined in the [Structured Data Capture (SDC) implementation guide](https://hl7.org/fhir/uv/sdc/STU4/) to define the complete set of functionality necessary to support data capture for payer purposes.                                                                                 
 
 §spec-12^dtr-server^exchange:DTR services **SHOULD** have DTR questionnaires available for all covered items that require additional data collection to support prior auth submission, claim submission, or appropriate use documentation. (Future versions of this guide will likely tighten this expectation to a 'SHALL')§<a id="spec-12" href="operational.html#additional-considerations">
 
@@ -109,9 +113,9 @@ DTR requires, at a minimum, exposing question text, and permitted answers in a c
 </div><br>
 
 More information regarding Questionnaires, workflow, and behaviors implementers will need to understand can be found in the SDC Guide:
-* [Basic SDC Workflow](http://hl7.org/fhir/uv/sdc/STU3/workflow.html)
-* [Form Behavior and Calculation](http://hl7.org/fhir/uv/sdc/STU3/behavior.html)
-* [Advanced Form Rendering](http://hl7.org/fhir/uv/sdc/STU3/rendering.html)
+* [Basic SDC Workflow](https://hl7.org/fhir/uv/sdc/STU4/workflow.html)
+* [Form Behavior and Calculation](https://hl7.org/fhir/uv/sdc/STU4/behavior.html)
+* [Advanced Form Rendering](https://hl7.org/fhir/uv/sdc/STU4/rendering.html)
 * [DTR SDC Questionnaire - Example](Questionnaire-home-o2-std-questionnaire.html)
   
 This IG defines two different profiles on Questionnaire that can be used to define data gathering requirements: the [DTR Standard Questionnaire profile](StructureDefinition-dtr-std-questionnaire.html) and the [DTR Adaptive Questionnaire profile](StructureDefinition-dtr-questionnaire-adapt.html).
@@ -166,7 +170,7 @@ Rules and logic are hidden and only questions relevant to the current member/ord
   <tr>
     <td>Outcomes of the Questionnaire process are only reflected in answers in the QuestionnaireResponse
     </td>
-    <td>The QuestionnaireResponse returned by <a href="OperationDefinition-DTR-Questionnaire-next-question.html"><code>$next-question</code></a> can contain extensions as well as answers – such as the <a href="https://build.fhir.org/ig/HL7/davinci-crd/StructureDefinition-ext-coverage-information.html"><code>coverage-information</code></a> extension (see below)
+    <td>The QuestionnaireResponse returned by <a href="OperationDefinition-DTR-Questionnaire-next-question.html"><code>$next-question</code></a> can contain extensions as well as answers – such as the <a href="https://hl7.org/fhir/us/davinci-crd/en/StructureDefinition-ext-coverage-information.html"><code>coverage-information</code></a> extension (see below)
     </td>    
   </tr>
   <tr>
@@ -179,13 +183,17 @@ Rules and logic are hidden and only questions relevant to the current member/ord
 §spec-15^dtr-server^exchange:Payers **MAY** support either approach or opt to provide some Questionnaires using one approach and others using the second based on the requirements of the form.§  §spec-16^dtr-client^exchange:DTR apps and Full EHRs **SHALL** support both types of Questionnaires.§
 
 #### Questionnaire Design
-§spec-17^dtr-server^exchange:Questionnaires, whether standard or adaptive, **SHALL** also use logic that ensures that only questions and answer choices which are required for the intended clinical or administrative purposes are included, based on what answers have already been provided/populated using elements such as `enableWhen` or `enableWhenExpression`.§ §spec-18?^dtr-server^exchange:When using elements with a data type of 'Expression' within Questionnaires to control flow or rendering, all logic **SHALL** be written in CQL.§  However, there are many other properties and extensions that control the rendering and behavior of Questionnaires. The DTR [Standard](StructureDefinition-dtr-std-questionnaire.html) and [Adaptive](StructureDefinition-dtr-questionnaire-adapt.html) Questionnaires have identified the elements and extensions from the SDC [Base](http://hl7.org/fhir/uv/sdc/STU3/StructureDefinition-sdc-questionnaire.html), [Advanced Rendering](http://hl7.org/fhir/uv/sdc/STU3/StructureDefinition-sdc-questionnaire-render.html), [Advanced Behavior](http://hl7.org/fhir/uv/sdc/STU3/StructureDefinition-sdc-questionnaire-behave.html) and [Expression-based Population](http://hl7.org/fhir/uv/sdc/STU3/StructureDefinition-sdc-questionnaire-pop-exp.html) profiles that must be supported in DTR.  §spec-19^dtr-client^exchange:The Elements flagged as mustSupport **SHALL** be supported by DTR Apps and Full EHRs.§ 
+§spec-17^dtr-server^exchange:Questionnaires, whether standard or adaptive, **SHALL** also use logic that ensures that only questions and answer choices which are required for the intended clinical or administrative purposes are included, based on what answers have already been provided/populated using elements such as `enableWhen` or `enableWhenExpression`.§ §spec-18?^dtr-server^exchange:When using elements with a data type of 'Expression' within Questionnaires to control flow or rendering, all logic **SHALL** be written in CQL.§  However, there are many other properties and extensions that control the rendering and behavior of Questionnaires. The DTR [Standard](StructureDefinition-dtr-std-questionnaire.html) and [Adaptive](StructureDefinition-dtr-questionnaire-adapt.html) Questionnaires have identified the elements and extensions from the SDC [Base](https://hl7.org/fhir/uv/sdc/STU4/StructureDefinition-sdc-questionnaire.html), [Advanced Rendering](https://hl7.org/fhir/uv/sdc/STU4/StructureDefinition-sdc-questionnaire-render.html), [Advanced Behavior](https://hl7.org/fhir/uv/sdc/STU4/StructureDefinition-sdc-questionnaire-behave.html) and [Expression-based Population](https://hl7.org/fhir/uv/sdc/STU4/StructureDefinition-sdc-questionnaire-pop-exp.html) profiles that must be supported in DTR.  §spec-19^dtr-client^exchange:The Elements flagged as mustSupport **SHALL** be supported by DTR Apps and Full EHRs.§ 
 
 §spec-20^dtr-client^exchange:These systems **SHOULD** also support all non `mustSupport` data extensions included in the differential of the DTR Questionnaire profiles as per SDC documentation for those elements and extensions, and non-support for an element **SHALL NOT** interfere with a user's ability to complete a QuestionnaireResponse.§  §spec-21^dtr-server^exchange:However, payers **SHALL NOT** rely on support for any of these elements in the design of their Questionnaire (i.e., a DTR client that ignores such elements cannot impact the successful collection of information acceptability of the information gathered).§ 
 
-§spec-22?^dtr-server^processing:If there is a need to collect both patient or clinical data as well as administrative data, forms **SHALL** be designed in one of the two the following manners:§
+§§spec-22?^dtr-server^processing:If there is a need to collect both patient or clinical data as well as administrative data, forms **SHALL** be designed in one of the two the following manners:^
+  
+If there is a need to collect both patient or clinical data as well as administrative data, forms **SHALL** be designed in one of the two the following manners:
 * Define separate form(s) for the data capture that requires patient and/or clinician output from the form(s) that can reasonably be filled out by administrative staff.
 * Front-load forms that capture a mixture of patient/clinical and administrative data such that the clinical and patient data can be captured first with a clear 'display' item included in the form that indicates when the patient/clinical portion is completed so that clinicans know when it is safe to save the response and leave the rest for later staff if that's their preference.
+
+§§
 
 It should be noted that in some cases, decision logic may mean that a few questions that could be answered by administrative staff will need answers to determine which clinical and/or patient questions need to be displayed.  In this situation, these questions will need to be intermixed with the patient / clinical questions.
 
@@ -220,7 +228,7 @@ Payers licensing their decision logic from third parties and are concerned about
 
 §spec-25^dtr-server^exchange:The QuestionnaireResponse included in the [Questionnaire Package Bundle](StructureDefinition-DTR-QPackageBundle.html) accompanying an adaptive Questionnaire **SHALL** follow the convention of referencing a [contained](https://hl7.org/fhir/R4/references.html#contained) Questionnaire `derivedFrom` the canonical for the Questionnaire being completed.§  §spec-26^dtr-server^exchange:Typically, the QuestionnaireResponse and [contained](https://hl7.org/fhir/R4/references.html#contained) Questionnaire will contain no answers (or corresponding questions), though the payer **MAY** opt to include a few pre-populated answers for user review prior to soliciting additional questions using the [`$next-question`](OperationDefinition-DTR-Questionnaire-next-question.html) operation.§
 
-The [`$next-question`](OperationDefinition-DTR-Questionnaire-next-question.html) operation provides no opportunity to pass context to the server posing the questions.  It will have no information about who the member is, the nature of the order, or anything else.  Any information needed will need to be passed in as the answer to a question.  §spec-27^dtr-server^exchange:Payers **MAY** define pre-populatable questions to extract such information, using CQL to access the Questionnaire's [`launchContext`](https://hl7.org/fhir/uv/sdc/STU3/StructureDefinition-sdc-questionnaire-launchContext.html) extension or performing any necessary data retrieval.§  The populated (and potentially user-reviewed or adjusted) answers can then be leveraged in subsequent calls to [`$next-question`](OperationDefinition-DTR-Questionnaire-next-question.html) to determine what to ask next.
+The [`$next-question`](OperationDefinition-DTR-Questionnaire-next-question.html) operation provides no opportunity to pass context to the server posing the questions.  It will have no information about who the member is, the nature of the order, or anything else.  Any information needed will need to be passed in as the answer to a question.  §spec-27^dtr-server^exchange:Payers **MAY** define pre-populatable questions to extract such information, using CQL to access the Questionnaire's [`launchContext`](https://hl7.org/fhir/uv/sdc/STU4/StructureDefinition-sdc-questionnaire-launchContext.html) extension or performing any necessary data retrieval.§  The populated (and potentially user-reviewed or adjusted) answers can then be leveraged in subsequent calls to [`$next-question`](OperationDefinition-DTR-Questionnaire-next-question.html) to determine what to ask next.
 
 Adaptive questionnaires pose a slight challenge when it comes to preparing the Questionnaire package.  Unlike standard questionnaires, adaptive forms do not identify all their questions up-front.  As such, it is not clear exactly which ValueSets will be needed for coded elements, nor which [Libraries](http://hl7.org/fhir/R4/library.html) might be needed to contain CQL to support pre-population.  
 
@@ -232,9 +240,9 @@ Adaptive questionnaires pose a slight challenge when it comes to preparing the Q
   
 * §spec-31^dtr-server^exchange:Finally, the payer **MAY** opt to specify the CQL and codes without using [Libraries](http://hl7.org/fhir/R4/library.html) or ValueSets at all – the CQL can be sent in-line within the various Expression elements, and the codes can be listed directly as answerOption Codings.§  This has similar advantages and disadvantages to the second option, though it has less overhead.  On the other hand, CQL and codes can't be shared across different items.
 
-In some cases, an adaptive form may need to retrieve resources from the EHR in order to determine what subsequent questions to ask or to make a prior authorization decision.  The only way for information to be relayed to the payer is with answers inside a QuestionnaireResponse.  However, QuestionnaireResponse answers can't actually be full resources, only references.  §spec-32?^dtr-server^exchange:Payers needing full resources to be returned **SHOULD** use the [`containedReference`](StructureDefinition-containedReference.html) extension to indicate that the selected resource(s) for an answer of type reference should be included as [contained](https://hl7.org/fhir/R4/references.html#contained) resources within the QuestionnaireResponse.§  This provides a mechanism for full resources to be included as part of the QuestionnaireResponse.
+In some cases, an adaptive form may need to retrieve resources from the EHR in order to determine what subsequent questions to ask or to make a prior authorization decision.  The only way for information to be relayed to the payer is with answers inside a QuestionnaireResponse.  However, QuestionnaireResponse answers can't actually be full resources, only references.  §spec-32?^dtr-server^exchange:Payers needing full resources to be returned **SHALL** use the [`containedReference`](StructureDefinition-containedReference.html) extension to indicate that the selected resource(s) for an answer of type reference should be included as [contained](https://hl7.org/fhir/R4/references.html#contained) resources within the QuestionnaireResponse.§  This provides a mechanism for full resources to be included as part of the QuestionnaireResponse.
 
-§spec-33?^dtr-server^exchange:Implementers that support Adaptive Questionnaires **SHOULD** always include a [`coverage-information`](https://build.fhir.org/ig/HL7/davinci-crd/StructureDefinition-ext-coverage-information.html) extension when the QuestionnaireResponse is deemed complete.  (Future versions of this guide will likely tighten this expectation to a 'SHALL')§<a id="spec-33" href="operational.html#additional-considerations">
+§spec-33?^dtr-server^exchange:Implementers that support Adaptive Questionnaires **SHOULD** always include a [`coverage-information`](https://hl7.org/fhir/us/davinci-crd/en/StructureDefinition-ext-coverage-information.html) extension when the QuestionnaireResponse is deemed complete.  (Future versions of this guide will likely tighten this expectation to a 'SHALL')§<a id="spec-33" href="operational.html#additional-considerations">
 
 §spec-34?^dtr-server^exchange:The package returned by the [`$questionnaire-package`](OperationDefinition-questionnaire-package.html) operation **MAY** include Library and/or ValueSet instances that are not referenced by any of the returned questionnaires if at least one of those questionnaires is adaptive.§  §spec-35?^dtr-client^exchange:In this circumstance these additional resources are being made available, and **SHALL** be retained in the session, on the likelihood that a question in one of those adaptive questionnaires returned by the [`$next-question`](OperationDefinition-DTR-Questionnaire-next-question.html) operation will need (and reference) these resources.§
 
@@ -258,14 +266,14 @@ For adaptive questionnaires to be useable by clinicians, responses must be fast.
 The [Privacy, Security, and Safety page](security.html) includes additional guidance on the use of Adaptive questionnaires.
 
 #### Determinations from Adaptive Forms
-In some cases, upon receiving enough answers from an adaptive form, a payer will be able to make assertions about coverage, prior authorization, and/or any 'additional documentation needed' similar to what is provided by the CRD process. This information needs to be made available to the DTR client in a computable fashion. To do so, the adaptive form service will place the [`coverage-information`](https://build.fhir.org/ig/HL7/davinci-crd/StructureDefinition-ext-coverage-information.html) extension on the root of the [QuestionnaireResponse](StructureDefinition-dtr-questionnaireresponse.html), alongside the [`qr-context`](StructureDefinition-qr-context.html) extension. 
+In some cases, upon receiving enough answers from an adaptive form, a payer will be able to make assertions about coverage, prior authorization, and/or any 'additional documentation needed' similar to what is provided by the CRD process. This information needs to be made available to the DTR client in a computable fashion. To do so, the adaptive form service will place the [`coverage-information`](https://hl7.org/fhir/us/davinci-crd/en/StructureDefinition-ext-coverage-information.html) extension on the root of the [QuestionnaireResponse](StructureDefinition-dtr-questionnaireresponse.html), alongside the [`qr-context`](StructureDefinition-qr-context.html) extension. 
 
-§spec-41?^dtr-server^exchange:If Adaptive Forms are being used, and a DTR service determines that prior authorization is both necessary and the requirements have been satisfied, then the final question in the form **SHALL** be a question that asks the user if they would like the prior authorization identifier to be issued, and indicate the appropriate response options.§  If the answer indicates a desire to have the identifier issued, then the completed [`questionnaireResponse`](StructureDefinition-dtr-questionnaireresponse.html) from the payer will contain the issued Prior Authorization identifier in the `satisfied-pa-id` element of the [`coverage-information`](https://build.fhir.org/ig/HL7/davinci-crd/StructureDefinition-ext-coverage-information.html) extension.  §spec-42^dtr-server^exchange:DTR Servers **SHALL NOT** provide a `satisfied-pa-id` in response to a DTR invocation that was triggered by a PAS request.§
+§spec-41?^dtr-server^exchange:If Adaptive Forms are being used, and a DTR service determines that prior authorization is both necessary and the requirements have been satisfied, then the final question in the form **SHALL** be a question that asks the user if they would like the prior authorization identifier to be issued, and indicate the appropriate response options.§  If the answer indicates a desire to have the identifier issued, then the completed [`questionnaireResponse`](StructureDefinition-dtr-questionnaireresponse.html) from the payer will contain the issued Prior Authorization identifier in the `satisfied-pa-id` element of the [`coverage-information`](https://hl7.org/fhir/us/davinci-crd/en/StructureDefinition-ext-coverage-information.html) extension.  §spec-42^dtr-server^exchange:DTR Servers **SHALL NOT** provide a `satisfied-pa-id` in response to a DTR invocation that was triggered by a PAS request.§
 
-§§spec-43^dtr-server^exchange:DTR payers **SHALL** ONLY use DTR adaptive forms to return a [`coverage-information`](https://build.fhir.org/ig/HL7/davinci-crd/StructureDefinition-ext-coverage-information.html) extension^
+§§spec-43^dtr-server^exchange:DTR payers **SHALL** ONLY use DTR adaptive forms to return a `coverage-information` extension when:^
   
-DTR payers **SHALL** ONLY use DTR adaptive forms to return a [`coverage-information`](https://build.fhir.org/ig/HL7/davinci-crd/StructureDefinition-ext-coverage-information.html) extension when:
-* CRD has already been called and a [`coverage-information`](https://build.fhir.org/ig/HL7/davinci-crd/StructureDefinition-ext-coverage-information.html) extension is already present on the relevant order; and
+DTR payers **SHALL** ONLY use DTR adaptive forms to return a [`coverage-information`](https://hl7.org/fhir/us/davinci-crd/en/StructureDefinition-ext-coverage-information.html) extension when:
+* CRD has already been called and a [`coverage-information`](https://hl7.org/fhir/us/davinci-crd/en/StructureDefinition-ext-coverage-information.html) extension is already present on the relevant order; and
 * Information is needed from a user that cannot be made available via the CRD process (either by pre-fetch or active query).
 
 §§
@@ -274,16 +282,16 @@ DTR payers **SHALL** ONLY use DTR adaptive forms to return a [`coverage-informat
   <table style="border: none; margin-bottom: 0px;">
     <tr><td style="width: 72px; border: none"><img src="Note.png" style="float: left; width:18px; height:18px; margin: 0px;">&nbsp;<b><span style="color:maroon;">NOTE:</span></b></td>
       <td style="border: none"> 
-It will be unusual for a <code>coverage-information</code> extension created by an adaptive form to come back saying 'additional documentation required', however there are theoretical use-cases for this to be useful and this specification does not prohibit such behavior. If this occurs, it could result in a subsequent launch of DTR, or could result in the DTR client prompting the user as to whether they want to move on to filling out the new form(s).
+It will be unusual for a <code>coverage-information</code> extension created by an adaptive form to come back saying 'additional documentation required', however there are theoretical use-cases for this to be useful and this specification does not prohibit such behavior. If this occurs, it could result in a subsequent launch of DTR, or result in the DTR client prompting the user as to whether they want to move on to filling out the new form(s).
       </td></tr>
   </table>
 </div><br>
 
-§spec-44?^dtr-client^exchange:If an adaptive QuestionnaireResponse includes an unsolicited determination that authorization requirements have been "satisfied", the EHR **SHALL** allow the clinician to flag the provided determination number as "not valid".§  For example, If they feel the determination was based on incorrect information. §spec-45?^dtr-server^exchange:If a payer receives a new invocation of an adaptive form for the same order, they **SHALL** treat the result of the new completion as replacing any previous completion from a prior coverage determination process.§ 
+§spec-45?^dtr-server^exchange:If a payer receives a new invocation of an adaptive form for the same order, they **SHALL** treat the result of the new completion as replacing any previous completion from a prior coverage determination process.§ 
 
-§spec-46?^dtr-client^exchange:If a final DTR QuestionnaireResponse includes a Coverage Information extension, the DTR Client **SHALL** associate the Coverage Information returned with the relevant Appointment, Encounter and/or Request resources and **SHALL** make the information provided in the extension available to their users for viewing.§  This might be managed with icons, flyovers, or other mechanisms as is appropriate to the workflow of the users of that DTR Client.
+§spec-154^dtr-client^processing:Upon storing a completed QuestionnaireResponse with one or more [`coverage-information`](https://hl7.org/fhir/us/davinci-crd/en/StructureDefinition-ext-coverage-information.html) extensions, the EHR **SHALL** propagate the [`coverage-information`](https://hl7.org/fhir/us/davinci-crd/en/StructureDefinition-ext-coverage-information.html) extensions to all non-Coverage resources included on the [`qr-context`](StructureDefinition-qr-context.html) extension on the QuestionnaireResponse and **SHALL** make the information provided in the extension available to their users for viewing.§  This might be managed with icons, flyovers, or other mechanisms as is appropriate to the workflow of the users of that DTR Client.
 
-When `coverage-information` repetitions come back in a QuestionnaireResponse, they may be intended to replace or supplement the `coverage-information` extensions already present on the order(s) linked to the QuestionnaireResponse.  §spec-47^dtr-client^exchange:For the purpose of determining whether to update or replace, the combination of the 'coverage' reference and the `coverage-assertion-id` **SHALL** be treated as a primary key  (i.e., if the coverage and `coverage-assertion-id` is the same, then the expectation is to replace the existing `coverage-information` repetition.  If either are different then the intention is to add an additional `coverage-information` extension repetition to the list.)§  NOTE: This means that the `coverage-assertion-id` cannot change unless the intention is to add an additional repetition.
+When `coverage-information` repetitions come back in a QuestionnaireResponse, they may be intended to replace or supplement the `coverage-information` extensions already present on the order(s) linked to the QuestionnaireResponse.  §spec-47^dtr-client^exchange:For the purpose of determining whether to update or replace, the `coverage-assertion-id` **SHALL** be treated as a primary key.§  NOTE: This means that the `coverage-assertion-id` cannot change unless the intention is to add an additional repetition.
 
 §spec-48^dtr-client^exchange:When updating an existing `coverage-information` instance, all elements other than the primary key may change, except that `doc-needed` and `doc-purpose` **SHOULD NOT** change to remove types of documentation needed merely to reflect forms that have already been completed.§
 
@@ -325,9 +333,9 @@ Pre-population requires that logic be embedded in the Questionnaire that identif
 
 §spec-57^dtr-client,dtr-server^exchange:Due to differences in workflows or information systems, clinical information **MAY** be represented in different FHIR resources or with different codes or code systems.§  §spec-58^dtr-server^exchange:Therefore, payer CQL **MAY** have to examine different resources or use value sets to find patient information.§ It is preferable to have more extensive CQL or value sets than to require a user to input values that the rules were unable to resolve.
 
-DTR uses the [SDC Expression-based Population mechanism](http://hl7.org/fhir/uv/sdc/STU3/populate.html#expression-based-population) as the mechanism for populating, and specifically the use of CQL as the expression language.  §spec-59^dtr-client^exchange:Any supplied CQL **SHALL** be used as the basis for pre-populating elements using data gathered from the EHR.§  §spec-60^dtr-client^exchange:DTR clients **SHALL** handle expressions in Questionnaires denoted as either CQL or FHIRPath (which is a proper subset of CQL).§  §spec-61^dtr-server^exchange:DTR servers **SHOULD** identify inline expressions that are valid FHIRPath as FHIRPath rather than CQL.§  This will mean using the [`launchContext`](https://hl7.org/fhir/uv/sdc/STU3/StructureDefinition-sdc-questionnaire-launchContext.html), [`variable`](https://hl7.org/fhir/extensions/StructureDefinition-variable.html) and the [`initialExpression`](http://hl7.org/fhir/uv/sdc/STU3/StructureDefinition-sdc-questionnaire-initialExpression.html), [`contextExpression`](http://hl7.org/fhir/uv/sdc/STU3/StructureDefinition-sdc-questionnaire-contextExpression.html) or [`calculatedExpression`](http://hl7.org/fhir/uv/sdc/STU3/StructureDefinition-sdc-questionnaire-calculatedExpression.html) extensions together with logic in [Libraries](http://hl7.org/fhir/R4/library.html) referenced by the [`cqf-library`](https://hl7.org/fhir/extensions/StructureDefinition-cqf-library.html) extension to help populate the QuestionnaireResponse.
+DTR uses the [SDC Expression-based Population mechanism](https://hl7.org/fhir/uv/sdc/STU4/en/populate.html#expression-based-population) as the mechanism for populating, and specifically the use of CQL as the expression language.  §spec-59^dtr-client^exchange:Any supplied CQL **SHALL** be used as the basis for pre-populating elements using data gathered from the EHR.§  §spec-60^dtr-client^exchange:DTR clients **SHALL** handle expressions in Questionnaires denoted as either CQL or FHIRPath (which is a proper subset of CQL).§  §spec-61^dtr-server^exchange:DTR servers **SHOULD** identify inline expressions that are valid FHIRPath as FHIRPath rather than CQL.§  This will mean using the [`launchContext`](https://hl7.org/fhir/uv/sdc/STU4/StructureDefinition-sdc-questionnaire-launchContext.html), [`variable`](https://hl7.org/fhir/extensions/StructureDefinition-variable.html) and the [`initialExpression`](https://hl7.org/fhir/uv/sdc/STU4/StructureDefinition-sdc-questionnaire-initialExpression.html), [`contextExpression`](https://hl7.org/fhir/uv/sdc/STU4/StructureDefinition-sdc-questionnaire-contextExpression.html) or [`calculatedExpression`](https://hl7.org/fhir/uv/sdc/STU4/StructureDefinition-sdc-questionnaire-calculatedExpression.html) extensions together with logic in [Libraries](http://hl7.org/fhir/R4/library.html) referenced by the [`cqf-library`](https://hl7.org/fhir/extensions/StructureDefinition-cqf-library.html) extension to help populate the QuestionnaireResponse.
 
-§spec-62^dtr-client^ui:Prior to exposing items from the draft QuestionnaireResponse to the user for completion and/or review, the DTR client **SHALL** attempt to perform the SDC population of all elements having [`initialExpression`](http://hl7.org/fhir/uv/sdc/STU3/StructureDefinition-sdc-questionnaire-initialExpression.html), [`candidateExpression`](http://hl7.org/fhir/uv/sdc/STU3/StructureDefinition-sdc-questionnaire-candidateExpression.html) and [`calculatedExpression`](http://hl7.org/fhir/uv/sdc/STU3/StructureDefinition-sdc-questionnaire-calculatedExpression.html) extensions found in the Questionnaire for any enabled elements.§  In the absence of an alternate approach this will be done by executing the CQL found in these expressions. §spec-63^dtr-client^processing:However, clients **MAY** use alternative mechanisms that take into account the data requirements expressed by the CQL.§  §spec-64^dtr-client^processing:Such alternative mechanisms **SHALL** provide pre-population that is overall at least as complete and accurate as would be achieved through CQL execution.§
+§spec-62^dtr-client^ui:Prior to exposing items from the draft QuestionnaireResponse to the user for completion and/or review, the DTR client **SHALL** attempt to perform the SDC population of all elements having [`initialExpression`](https://hl7.org/fhir/uv/sdc/STU4/StructureDefinition-sdc-questionnaire-initialExpression.html), [`candidateExpression`](https://hl7.org/fhir/uv/sdc/STU4/StructureDefinition-sdc-questionnaire-candidateExpression.html) and [`calculatedExpression`](https://hl7.org/fhir/uv/sdc/STU4/StructureDefinition-sdc-questionnaire-calculatedExpression.html) extensions found in the Questionnaire for any enabled elements.§  In the absence of an alternate approach this will be done by executing the CQL found in these expressions. §spec-63^dtr-client^processing:However, clients **MAY** use alternative mechanisms that take into account the data requirements expressed by the CQL.§  §spec-64^dtr-client^processing:Such alternative mechanisms **SHALL** provide pre-population that is overall at least as complete and accurate as would be achieved through CQL execution.§
 
 §spec-65?^dtr-client^processing:All items that are pre-populated (whether by the payer in the initial QuestionnaireResponse provided in the questionnaire package, or from data retrieved from the EHR) **SHALL** have their `origin.source` set to 'auto-server' (pre-populated by Payer) or 'auto-client' (pre-populated by EHR) within the required [`information-origin`](StructureDefinition-information-origin.html) extension.§
 
@@ -403,9 +411,13 @@ The FHIR Library containing/referencing a CQL logic file can reference other nee
 #### Behavior when encountering CQL-related errors
 §spec-76?^dtr-client^processing:If the CQL is malformed (is not syntactically correct) in any way, a client directly executing the CQL **SHALL NOT** attempt any execution of the malformed CQL.§ If the CQL engine reports an error when executing any of the CQL, the client should similarly stop all CQL execution.  §spec-77?^dtr-client^processing:Clients not executing the CQL **SHOULD** be tolerant of malformed CQL.§  §spec-78^dtr-client^exchange,processing:In either case, the client **SHALL** report the error to the payer using the [Log Questionnaire Errors operation](OperationDefinition-log-questionnaire-errors.html) in addition to performing its own internal logging processes.§
 
-§spec-79?^dtr-client^ui:If the CQL in the Questionnaire is only used for form population purposes, the app **SHALL**:§
+§§spec-79?^dtr-client^ui:If the CQL in the Questionnaire is only used for form population purposes, the app **SHALL**:^
+  
+If the CQL in the Questionnaire is only used for form population purposes, the app **SHALL**:
 * Notify the user with an appropriate message indicating that the form population did not occur.
 * Allow the user to enter the information manually, either now or at a later time.
+
+§§
 
 §spec-80?^dtr-client^processing:If the CQL also includes questionnaire logic, such as whether certain elements are enabled, or other validation rules, the DTR client (potentially in consultation with the user) **MAY** attempt to determine if the questionnaire is sufficiently simple that it would be reasonable to allow the user to attempt completion with potentially improperly enabled items.§  §spec-81?^dtr-client^ui:If this is not possible, the client **SHALL** notify the user that there is an issue with the questionnaire and prohibit further completion of the form.§
 
@@ -459,7 +471,7 @@ The Questionnaire resource provides several mechanisms for conveying coded answe
 
 ---------------------
 ### Use of CQL
-As part of the SDC Questionnaires that define the information payers require to be captured, CQL is used to support automatic population of answers from existing EHR data and, occasionally, to enforce complex logic around what questions should be displayed. For example, whether answers are required, what answers should be enabled, etc. §spec-85^dtr-server^processing:This CQL **MAY** query for patient observations, conditions, or other discrete information within the EHR to use as part of the population process or logic.§ The [SDC specification](http://hl7.org/fhir/uv/sdc/STU3/) provides guidance about how CQL expressions can be used for different purposes, as well as how information gathered by CQL in one portion of the Questionnaire can be made available in other portions of the Questionnaire. §spec-86^dtr-server^processing:The mime type that **SHOULD** be used for a CQL Identifier is "text/cql-identifier" and CQL expressions embedded in the Questionnaire **SHOULD** use this type and reference CQL found in libraries rather than including CQL inline. (See supporting information [here](https://build.fhir.org/ig/HL7/cql/03-developersguide.html#identifiers))§ 
+As part of the SDC Questionnaires that define the information payers require to be captured, CQL is used to support automatic population of answers from existing EHR data and, occasionally, to enforce complex logic around what questions should be displayed. For example, whether answers are required, what answers should be enabled, etc. §spec-85^dtr-server^processing:This CQL **MAY** query for patient observations, conditions, or other discrete information within the EHR to use as part of the population process or logic.§ The [SDC specification](https://hl7.org/fhir/uv/sdc/STU4/) provides guidance about how CQL expressions can be used for different purposes, as well as how information gathered by CQL in one portion of the Questionnaire can be made available in other portions of the Questionnaire. §spec-86^dtr-server^processing:The mime type that **SHOULD** be used for a CQL Identifier is "text/cql-identifier" and CQL expressions embedded in the Questionnaire **SHOULD** use this type and reference CQL found in libraries rather than including CQL inline. (See supporting information [here](https://build.fhir.org/ig/HL7/cql/03-developersguide.html#identifiers))§ 
 
 CQL can either be embedded inline as part of an expression or referenced in a Library resource. §spec-87^dtr-server^exchange:All [Libraries](http://hl7.org/fhir/R4/library.html) needed by a questionnaire **SHALL** be referenced by the [`cqf-library`](https://hl7.org/fhir/extensions/StructureDefinition-cqf-library.html) extension and included as part of the [`$questionnaire-package`](OperationDefinition-questionnaire-package.html) operation.§
 
@@ -489,18 +501,18 @@ Implementers could use [Adaptive Forms](specification.html#adaptive-form-conside
 
 #### Organizing CQL within Questionnaires
 §spec-91^dtr-server^exchange:While CQL can either be embedded inline in Expression elements or packaged in [Libraries](http://hl7.org/fhir/R4/library.html), This guide strongly recommends that implementers **SHOULD** place CQL logic in libraries as it is much easier to edit and debug such logic when it is all in one place, rather than when it's scattered through many different expression elements throughout the Questionnaire.§
-In this approach and results of the queries, filtering, and other operations are to variables in the Libraries using define statements. These variables can then be referenced in the [valueExpression](https://hl7.org/fhir/extensions/StructureDefinition-variable.html), [contextExpression](http://hl7.org/fhir/uv/sdc/STU3/StructureDefinition-sdc-questionnaire-contextExpression.html) or [calculatedExpression](http://hl7.org/fhir/uv/sdc/STU3/StructureDefinition-sdc-questionnaire-calculatedExpression.html) elements asserted for the various Questionnaire item elements.  If a given variable evaluates to null the answer will be left empty, for the end user to complete.
+In this approach and results of the queries, filtering, and other operations are to variables in the Libraries using define statements. These variables can then be referenced in the [valueExpression](https://hl7.org/fhir/extensions/StructureDefinition-variable.html), [contextExpression](https://hl7.org/fhir/uv/sdc/STU4/StructureDefinition-sdc-questionnaire-contextExpression.html) or [calculatedExpression](https://hl7.org/fhir/uv/sdc/STU4/StructureDefinition-sdc-questionnaire-calculatedExpression.html) elements asserted for the various Questionnaire item elements.  If a given variable evaluates to null the answer will be left empty, for the end user to complete.
 
 #### CQL Constraints
 DTR imposes the following additional rules on CQL use by payers to maximize interoperability:
 * §spec-92^dtr-server^exchange:The CQL **SHALL** be compatible with version [CQL 1.5](http://cql.hl7.org/N1/).§
 * §spec-93^dtr-server^exchange:CQL **SHALL** have a context of "Patient".§
-* §spec-94^dtr-server^exchange:Within the Questionnaire, CQL **SHALL** follow SDC rules for determining [context](https://hl7.org/fhir/uv/sdc/STU3/populate.html).§ Specifically, CQL definitions and variables defined on ancestor elements or preceding expression extensions within the same Questionnaire item are in scope for referencing in descendant/following expressions. 
+* §spec-94^dtr-server^exchange:Within the Questionnaire, CQL **SHALL** follow SDC rules for determining [context](https://hl7.org/fhir/uv/sdc/STU4/en/populate.html#population-modes).§ Specifically, CQL definitions and variables defined on ancestor elements or preceding expression extensions within the same Questionnaire item are in scope for referencing in descendant/following expressions. 
 * §spec-95^dtr-server^exchange:Within [Libraries](http://hl7.org/fhir/R4/library.html), both raw CQL and compiled ELM (in JSON syntax – i.e., application/elm+json) **SHALL** be provided as separate content repetitions within the library.§  §spec-96^dtr-server^exchange:Within Expression elements, the base expression CQL **SHALL** be accompanied by an [Alternative Expression Extension](StructureDefinition-alternativeExpression.html) containing the compiled JSON ELM for the expression.§
 * §spec-97?^dtr-server^exchange:If the Questionnaire depends on multiple [Libraries](http://hl7.org/fhir/R4/library.html) (has multiple [`cqf-library`](https://hl7.org/fhir/extensions/StructureDefinition-cqf-library.html) elements), then any [`valueExpression`](https://hl7.org/fhir/extensions/StructureDefinition-variable.html) referring to defined variables **SHALL** specify the library name as well as the statement name as follows: "LibraryName".statementName.§
 * §spec-98^dtr-server^exchange:Library names **SHALL** be unique within a Questionnaire package and **SHOULD** be unique across all Libraries made available by the payer (e.g., "expression": \"LowerLimbProsthesis\".PhysicalExaminationType where LowerLimbProsthesis is the library name and PhysicalExaminationType is the expression name).§
 * §spec-99^dtr-server^exchange:FHIR [Libraries](http://hl7.org/fhir/R4/library.html) **SHALL** send CQL and ELM using the `content.data` element.§
-* §spec-100^dtr-client^exchange:CQL tools **SHOULD** support additional FHIRPath variables and functions that are [defined within SDC](https://hl7.org/fhir/uv/sdc/STU3/expressions.html#fhirpath-supplements).§
+* §spec-100^dtr-client^exchange:CQL tools **SHOULD** support additional FHIRPath variables and functions that are [defined within SDC](https://hl7.org/fhir/uv/sdc/STU4/expressions.html#fhirpath-supplements).§
 
 [![ToTop](PageTop.png){:style="float: none;"}](specification.html "Back to top of page")
 
@@ -513,7 +525,7 @@ While all apps must '*technically*' support all payers, it is possible that the 
 §spec-105^dtr-client^exchange:It is important to note that the Payer Identifier used in this file **SHALL** be the same as the ones that are returned by the [endpoint discovery mechanism]({{site.data.fhir.ver.hrex}}/endpoint-discovery.html) defined in [HRex]({{site.data.fhir.ver.hrex}}/index.html).§  
 
 
-§spec-106^dtr-client,dtr-server^exchange:Accessing the endpoint will be by a simple GET with an Accept header of application/json and **SHALL** be performed over TLS.§  The returned JSON object will contain a "payers" property referring to an array of objects. Each object will have an id and name property, both with string values. It is possible that additional properties might be supported in the future.  EHRs will typically retrieve the list of supported payers for the app once per day and will use this information to determine whether to expose the ability to launch DTR for orders associated with coverages for that payer.
+§spec-106^dtr-client,dtr-server^exchange:Accessing the endpoint will be by a simple GET with an Accept header of application/json and **SHALL** be performed over TLS.§  EHRs will typically retrieve the list of supported payers for the app once per day and will use this information to determine whether to expose the ability to launch DTR for orders associated with coverages for that payer.
 
 <div markdown="1" class="notebox">
   <table style="border: none; margin-bottom: 0px;">
@@ -536,9 +548,11 @@ The standardization of payer ids is still considered an open issue.  Guidance on
 
 #### Launch Workflow 
 DTR can be launched in three circumstances:
-* In response to CRD, if the `info-needed` flag on the [`coverage-information`](https://build.fhir.org/ig/HL7/davinci-crd/StructureDefinition-ext-coverage-information.html) extension is set.  §spec-107^dtr-client^exchange:The [`$questionnaire-package`](OperationDefinition-questionnaire-package.html) operation **SHALL** include a `coverage-assertion-id` element of the `coverage-information` as the context value.§  (§spec-108?^dtr-client^exchange:DTR **MAY** error if invoked with CRD `coverage-assertion-id` where the Coverage-Information did not indicate that info was needed.§)  The invocation might also include the associated orders.
+* In response to CRD, if the `info-needed` flag on the [`coverage-information`](https://hl7.org/fhir/us/davinci-crd/en/StructureDefinition-ext-coverage-information.html) extension is set.  §spec-107^dtr-client^exchange:The [`$questionnaire-package`](OperationDefinition-questionnaire-package.html) operation **SHALL** include a `coverage-assertion-id` element of the `coverage-information` as the context value.§  (§spec-108?^dtr-client^exchange:DTR **MAY** error if invoked with CRD `coverage-assertion-id` where the Coverage-Information did not indicate that info was needed.§)  The invocation might also include the associated orders.
 * In response to PAS, when the PAS response includes a request for the 102089-0 LOINC code in the HI segment of the response. §spec-109^dtr-client^exchange:The [`$questionnaire-package`](OperationDefinition-questionnaire-package.html) operation **SHALL** include the TRN associated with the LOINC code as the context value.§  §spec-110?^dtr-client^exchange:DTR **SHOULD** error if it is invoked with an unrecognized TRN value or one from a PAS response that did not specify such a LOINC code.§
 * As stand-alone, where no context is provided and only orders are indicated.
+
+  It should be noted that when the DTR launch is Stand-Alone and/or CRD was not previously invoked, [`$questionnaire-package`](OperationDefinition-questionnaire-package.html) will include Appointment and Service Requests in the 'order' parameter.  DTR Servers will have the option to either return a single package for everything, or multiple packages for each item.
 
 #### Launching a DTR SMART app 
  
@@ -554,21 +568,29 @@ DTR can be launched in three circumstances:
 §spec-111^dtr-client^exchange:When the DTR process is being launched, the Electronic Health Record (EHR) system and DTR process **SHALL** follow the procedures established by the SMART App Launch Framework - specifically the [SMART App Launch Framework's EHR launch sequence](https://www.hl7.org/fhir/smart-app-launch/app-launch.html#launch-app-ehr-launch).§
 
 Like any SMART app, DTR is passed a context when launched.  §spec-112^dtr-client^exchange:The openId, user, and patient launch contexts **SHALL** be requested and provided.§  
-§spec-113^dtr-client^exchange:In addition, the launch context **SHOULD** include fhirContext references as follows:§
-* One active Coverage resource indicating the coverage(s) associated with the documentation to be captured (unless Coverage is already conveyed in the [`coverage-information`](https://build.fhir.org/ig/HL7/davinci-crd/StructureDefinition-ext-coverage-information.html) extension of the Request or Encounter passed below) and 
+
+§§spec-113^dtr-client^exchange:In addition, the launch context **SHOULD** include fhirContext references as follows:^
+  
+In addition, the launch context **SHOULD** include fhirContext references as follows:
+* One active Coverage resource indicating the coverage(s) associated with the documentation to be captured (unless Coverage is already conveyed in the [`coverage-information`](https://hl7.org/fhir/us/davinci-crd/en/StructureDefinition-ext-coverage-information.html) extension of the Request or Encounter passed below) and 
 * Exactly one of the following:
-  * A CRD-type Request or Encounter resource ([CRD profiles](https://build.fhir.org/ig/HL7/davinci-crd/artifacts.html#structures-resource-profiles))\
+  * A CRD-type Request or Encounter resource ([CRD profiles](https://hl7.org/fhir/us/davinci-crd/en/artifacts.html#structures-resource-profiles))\
     (Used when launching based on recommendations from CRD or for stand-alone launch without CRD)
   * An existing incomplete QuestionnaireResponse previously created with DTR.\
     (Used when re-launching DTR to continue a previous session)
   * A Questionnaire [Task](https://hl7.org/fhir/us/davinci-cdex/StructureDefinition-cdex-task-attachment-request.html)\
     (Used when launching based on a request from [CDex](https://hl7.org/fhir/us/davinci-cdex/index.html), possibly prompted by instructions in PAS)
 
+§§
+<!-- =HERE -->
+
 §spec-114?^dtr-client^exchange:If these are not passed in as part of context, then the app **MAY** either raise an error or guide the user to select the needed records.§
 
 In addition to launch contexts, the SMART app will need to request scopes for the type of information it needs to access and manipulate.  §spec-115^dtr-server^exchange:Payer-provided Questionnaires **MAY** require access to a wide range of resources.§
 
-§spec-116^dtr-client,dtr-server^exchange:At a minimum, the DTR app and the HIT server **SHALL** support search access to the following resources via their FHIR RESTful API using the profiles defined by or referenced by this guide:§
+§§spec-116^dtr-client,dtr-server^exchange:At a minimum, the DTR app and the HIT server **SHALL** support search access to the following resources via their FHIR RESTful API using the profiles defined by or referenced by this guide:^
+  
+At a minimum, the DTR app and the HIT server **SHALL** support search access to the following resources via their FHIR RESTful API using the profiles defined by or referenced by this guide:
 * Patient
 * Coverage 
 * QuestionnaireResponse
@@ -579,7 +601,8 @@ In addition to launch contexts, the SMART app will need to request scopes for th
 * Appointment
 * NutritionOrder 
 * VisionPrescription
-  
+
+§§
 
 §spec-117?^dtr-client^exchange:Resources referenced from the above via Must Support elements, including transitive references, **SHALL** also be supported.§
 
@@ -604,7 +627,7 @@ There are several steps in processing the launch context to begin the data colle
 2.	Otherwise, retrieve the referenced fhirUser, patient, and fhirContext resources referenced in the SMART authorization response by performing read or search operations.  (Search operations allow _including the requester, performer and location resources for encounters and request resources, which will be needed later.)
 3.	For any Request resources or Encounter resources passed in context, perform a search to see if there are any QuestionnaireResponses associated with those orders using the [`qr-context`](SearchParameter-qr-context.html) search parameter (e.g., `[EHR-base]/QuestionnaireResponse?patient=123&context=ServiceRequest/789`).
 4.	If no Request or Encounter resource was passed as context, check any provided QuestionnaireResponse for a [`qr-context`](StructureDefinition-qr-context.html) extension identifying any associated requests or encounters, and if so, perform searches to retrieve them with _includes for requester, performer, etc.
-5.	Look in the Request or Encounter resources (if any) passed from context or referenced by a QuestionnaireResponse (if any) to see if there is an existing [`coverage-information`](https://build.fhir.org/ig/HL7/davinci-crd/StructureDefinition-ext-coverage-information.html) extension, either from CRD or from DTR.
+5.	Look in the Request or Encounter resources (if any) passed from context or referenced by a QuestionnaireResponse (if any) to see if there is an existing [`coverage-information`](https://hl7.org/fhir/us/davinci-crd/en/StructureDefinition-ext-coverage-information.html) extension, either from CRD or from DTR.
 6.	If found, look at the Coverages as well as the coverage-assertion-id in such extensions.
 7.	Determine which payers are associated with the coverages found, and then retrieve Questionnaire packages from each payer using the context information found.
 
@@ -618,13 +641,13 @@ The operation will be invoked passing a [DTR Questionnaire Package Input Paramet
 * The Coverage associated with the payer endpoint in the `coverage` element.
 * If a Questionnaire was identified, the version-specific canonical of that Questionnaire in the `questionnaire` element.
 * If no Questionnaires were identified but Request or Encounter resources were found in the preceding step, those resources as the `order` resources, plus the associated performer and requester Practitioner and Organizations, as well as any referenced Devices or Medications as 'referenced' resources.
-* If a [`coverage-information`](https://build.fhir.org/ig/HL7/davinci-crd/StructureDefinition-ext-coverage-information.html) extension was available, the `coverage-assertion-id` as `context`.
+* If a [`coverage-information`](https://hl7.org/fhir/us/davinci-crd/en/StructureDefinition-ext-coverage-information.html) extension was available, the `coverage-assertion-id` as `context`.
 * Otherwise, the context id provided in the Questionnaire Task as `context`.
 * If working from a previously stored QuestionnaireResponse, the `meta.lastUpdated` as `changedsince`.
 
 The result will be a response with one or more Questionnaire package Bundles.  The remainder of the DTR process will involve the completion, storage, and use of the QuestionnaireResponses found in those Bundles.
 
-The operation will return a [Questionnaire Package Bundle](StructureDefinition-DTR-QPackageBundle.html) for each Questionnaire that needs to be completed.  The Bundle will include the Questionnaire to be filled out, any ValueSets or CQL Libraries needed to support completion of the Questionnaire, and a partially pre-populated QuestionnaireResponse to use as a starting point when filling out the form.  §spec-122?^dtr-server^exchange:The `QuestionnaireResponse.questionnaire` **SHALL** point to the same canonical URL as the Questionnaire provided in the package Bundle.§  If no Questionnaires need to be completed, the Parameters instance will not contain any Questionnaire Package Bundles.
+The operation will return a [Questionnaire Package Bundle](StructureDefinition-DTR-QPackageBundle.html) for each Questionnaire that needs to be completed.  The Bundle will include the Questionnaire to be filled out, any ValueSets or CQL Libraries needed to support completion of the Questionnaire, and a partially pre-populated QuestionnaireResponse to use as a starting point when filling out the form.  §spec-122?^dtr-server^exchange:When 'Standard' questionnaires are returned by the operation, the QuestionnaireResponse.questionnaire **SHALL** point to the same canonical URL as the Questionnaire provided in the package Bundle. (For adaptive questionnaire expectations see [spec-25](specification.html#ci-c-spec-25) of the [Adaptive Form Considerations](specification.html#adaptive-form-considerations) section).§  If no Questionnaires need to be completed, the Parameters instance will not contain any Questionnaire Package Bundles.
 
 It is the responsibility of the DTR client to check whether there's already an existing eligible response to a "shared" form and to not prompt the user to complete the form, even though the DTR Questionnaire Package operation includes the form in its response.
 
@@ -661,7 +684,7 @@ It is likely that at least some answers will not be able to be gleaned from the 
 §spec-131^dtr-client^ui:In some cases, the population process **MAY** populate all answers to the Questionnaire.§ §spec-132^dtr-client^ui,processing:The DTR client **SHALL** provide the ability, but NOT a requirement, for providers to review, and if necessary revise, pre-populated answers prior to saving the resulting response for subsequent use within the EHR.§
 
 #### Questionnaire Rendering
-DTR leverages a subset of extensions and capabilities defined by the SDC implementation guide to support control over [rendering](http://hl7.org/fhir/uv/sdc/STU3/rendering.html), [flow logic](https://hl7.org/fhir/uv/sdc/STU3/workflow.html), and [population and calculation](https://hl7.org/fhir/uv/sdc/STU3/populate.html) of answers. The DTR SDC Questionnaire profile and DTR Adaptive Questionnaire profile identify the set of core elements and extensions that must be supported by 'full' EHRs and DTR solutions in terms of rendering and processing Questionnaires and their associated responses - and the elements that payers can count on being supported in the Questionnaires they expose.
+DTR leverages a subset of extensions and capabilities defined by the SDC implementation guide to support control over [rendering](https://hl7.org/fhir/uv/sdc/STU4/rendering.html), [flow logic](https://hl7.org/fhir/uv/sdc/STU4/workflow.html), and [population and calculation](https://hl7.org/fhir/uv/sdc/STU4/populate.html) of answers. The DTR SDC Questionnaire profile and DTR Adaptive Questionnaire profile identify the set of core elements and extensions that must be supported by 'full' EHRs and DTR solutions in terms of rendering and processing Questionnaires and their associated responses - and the elements that payers can count on being supported in the Questionnaires they expose.
 
 Two different profiles are used to support two different approaches to managing questionnaire logic and two different levels of engagement between the form filling interface and the payer:
 * [DTR Standard Questionnaire](StructureDefinition-dtr-std-questionnaire.html) 
@@ -677,10 +700,23 @@ Two different profiles are used to support two different approaches to managing 
 #### QuestionnaireResponse Contained Resources 
 This guide contains certain expectations around the use of ['contained'](https://hl7.org/fhir/R4/references.html#contained) resources with a QuestionnaireResponse:
 * §spec-139^dtr-server^exchange:All references within the QuestionnaireResponse **SHALL** only point to either contained resources or to resources that reside on the DTR client's FHIR endpoint.§  (It is not acceptable to point to resources on the payer's endpoint or anywhere else).
-* §spec-140^dtr-server^exchange:The only situation where a resource can be ['contained'](https://hl7.org/fhir/R4/references.html#contained) **SHALL** be if the contained instance is provided by the payer either:§
+
+§§spec-140^dtr-server^exchange:The only situation where a resource can be 'contained' **SHALL** be if the contained instance is provided by the payer either:^
+  
+* The only situation where a resource can be ['contained'](https://hl7.org/fhir/R4/references.html#contained) **SHALL** be if the contained instance is provided by the payer either:
   *  In the initial partially pre-populated QuestionnaireResponse that is provided in the [`$questionnaire-package`](OperationDefinition-questionnaire-package.html) operation, or 
   *  In a response to the [`$next-question`](OperationDefinition-DTR-Questionnaire-next-question.html) operation. 
-* §spec-141^dtr-server^exchange:The only place ['contained'](https://hl7.org/fhir/R4/references.html#contained) resource references are permitted **SHALL** be in `item.answer` references.§  (References such as subject or author will never be contained resources).
+
+§§
+
+§§spec-141^dtr-server^exchange:Contained resources **SHALL** only be present in the following situations:^
+
+* Contained resources **SHALL** only be present in the following situations:
+  * If the resource is referenced by an item answer
+  * It's an adaptive form, in which case, a reference to the Questionnaire and potentially to supporting Libraries and ValueSets are also permitted
+  * Binaries reference by XHTML (such as images) or pointed to by support-hyperlink.
+
+§§
 
 Non-contained resources will be packaged inside a Bundle prior to submission to the payer.
 
@@ -693,7 +729,7 @@ Each Questionnaire has a set of rules that determine whether a QuestionnaireResp
 
 With an adaptive Questionnaire, there is an iteration of invoking [`$next-question`](OperationDefinition-DTR-Questionnaire-next-question.html), populating if possible, and allowing user review/adjustment of answers.  §spec-146^dtr-client^ui,processing:The DTR client **SHALL NOT** allow the user to indicate they are ready for the next question/set of questions until the answers to the current QuestionnaireResponse pass validation rules.§  §spec-147?^dtr-server^exchange:If [`$next-question`](OperationDefinition-DTR-Questionnaire-next-question.html) is invoked with a QuestionnaireResponse the payer determines is invalid based on the rules in the [contained](https://hl7.org/fhir/R4/references.html#contained) Questionnaire, it **SHALL** return an HTTP 400 error with an OperationOutcome indicating the circumstances where the QuestionnaireResponse is invalid.§
 
-Unlike Standard Questionnaires, with adaptive QuestionnaireResponses the determination that a QuestionnaireResponse is complete is made by the payer.  The final call to [`$next-question`](OperationDefinition-DTR-Questionnaire-next-question.html) will result in an echo back of the QuestionnaireResponse with no further questions provided in the [contained](https://hl7.org/fhir/R4/references.html#contained) Questionnaire, and with the QuestionnaireResponse set to 'complete'.  §spec-148^dtr-server^exchange:However, the QuestionnaireResponse **MAY** have a [`coverage-information`](https://build.fhir.org/ig/HL7/davinci-crd/StructureDefinition-ext-coverage-information.html) extension added reflecting the payer's coverage assessment based on the information gathered in the QuestionnaireResponse.§
+Unlike Standard Questionnaires, with adaptive QuestionnaireResponses the determination that a QuestionnaireResponse is complete is made by the payer.  The final call to [`$next-question`](OperationDefinition-DTR-Questionnaire-next-question.html) will result in an echo back of the QuestionnaireResponse with no further questions provided in the [contained](https://hl7.org/fhir/R4/references.html#contained) Questionnaire, and with the QuestionnaireResponse set to 'complete'.  §spec-148^dtr-server^exchange:However, the QuestionnaireResponse **MAY** have a [`coverage-information`](https://hl7.org/fhir/us/davinci-crd/en/StructureDefinition-ext-coverage-information.html) extension added reflecting the payer's coverage assessment based on the information gathered in the QuestionnaireResponse.§
 
 #### Additional considerations
 If a questionnaire or question is marked as [`questionnaire-signatureRequired`](http://hl7.org/fhir/StructureDefinition/questionnaire-signatureRequired), then the DTR client will need to add a [`questionnaireresponse-signature`](http://hl7.org/fhir/StructureDefinition/questionnaireresponse-signature) extension to the appropriate location in the QuestionnaireResponse.  The signature would attest to the QuestionnaireResponse as a whole, or to the specific item the signature appears on – excluding any [`questionnaireresponse-signature`](http://hl7.org/fhir/StructureDefinition/questionnaireresponse-signature) extensions themselves.  
@@ -704,9 +740,9 @@ If a questionnaire or question is marked as [`questionnaire-signatureRequired`](
 
 ---------------------
 ### Storing QuestionnaireResponses
-The DTR process creates a QuestionnaireResponse resource through the course of normal operation.  §spec-151^dtr-client^processing,storage:At any point prior to completion a DTR client **SHALL** be able to save the `in-progress` QuestionnaireResponse, both to ensure that work-in-progress is not lost, and to allow the user to close the session and then relaunch it later.§  §spec-152?^dtr-client^storage:When the QuestionnaireResponse has been marked as `completed`, the DTR client **SHALL** save the QuestionnaireResponse to the EHR.§
+The DTR process creates a QuestionnaireResponse resource through the course of normal operation. There is also an expectation that the DTR Client system persist the QuestionnaireResponse information in a manner that will enable the generation of the QuestionnaireResponse bundle later, maintaining complete fidelity. §spec-151^dtr-client^processing,storage:At any point prior to completion, a DTR client **SHALL** be able to persist the in-progress QuestionnaireResponse, both to ensure that work-in-progress is not lost, and to allow the user to close the session and then relaunch it later.§  §spec-152?^dtr-client^storage:When the QuestionnaireResponse has been marked as completed, the DTR client **SHALL** persist the QuestionnaireResponse to the EHR.§
 
-§spec-153?^dtr-client^processing,storage:A DTR SMART App **SHALL** 'create' the record if it had not previously been stored, or 'update' if the record had already been saved at least once via the FHIR API.§
+§spec-153?^dtr-client^processing,storage:A DTR SMART App client **SHALL** 'create' the persisted data if it had not previously been stored, or 'update' it if the persisted data had already been saved at least once via the FHIR API.§
 
 [![ToTop](PageTop.png){:style="float: none;"}](specification.html "Back to top of page")
 
@@ -723,17 +759,17 @@ Once DTR has written a QuestionnaireResponse to the DTR Client and updated the `
 1. The [`qr-coverage`](StructureDefinition-qr-coverage.html) extension provides a reference to the Coverage resource(s) related to the QuestionnaireResponse.
 2. The [`qr-context`](StructureDefinition-qr-context.html) extension provides a reference to the Request resource(s) and/or Encounter related to the QuestionnaireResponse.
 3. The [`intendedUse`](StructureDefinition-intendedUse.html) extension indicates how the EHR is to use the information with respect to the associated orders/records
-4. The [`coverage-information`](https://build.fhir.org/ig/HL7/davinci-crd/StructureDefinition-ext-coverage-information.html) extension captures any coverage determination made by the payer with respect to the Request or encounter resources mentioned in the `context` extension.
+4. The [`coverage-information`](https://hl7.org/fhir/us/davinci-crd/en/StructureDefinition-ext-coverage-information.html) extension captures any coverage determination made by the payer with respect to the Request or encounter resources mentioned in the `context` extension.
  
-§spec-154^dtr-client^processing:Upon storing a completed QuestionnaireResponse with one or more [`coverage-information`](https://build.fhir.org/ig/HL7/davinci-crd/StructureDefinition-ext-coverage-information.html) extensions, the EHR **SHALL** propagate the [`coverage-information`](https://build.fhir.org/ig/HL7/davinci-crd/StructureDefinition-ext-coverage-information.html) extensions to all non-Coverage resources included on the [`qr-context`](StructureDefinition-qr-context.html) extension on the QuestionnaireResponse.§  §spec-155?^dtr-client^processing:If a [`coverage-information`](https://build.fhir.org/ig/HL7/davinci-crd/StructureDefinition-ext-coverage-information.html) already exists on the target resource with the same `coverage-information.coverage` or `coverage-information.coverage-assertion-id`, it **SHALL** be overridden.§
+§spec-155?^dtr-client^processing:If a [`coverage-information`](https://hl7.org/fhir/us/davinci-crd/en/StructureDefinition-ext-coverage-information.html) already exists on the target resource with the same `coverage-information.coverage` or `coverage-information.coverage-assertion-id`, it **SHALL** be overridden.§
 
-§spec-156^dtr-client^exchange:In those cases where a QuestionnaireResponse is to be used to convey information either to the payer or to downstream service providers, the DTR Client **SHALL** place the QuestionnaireResponse in a 'collection' Bundle complying with the [questionnaireResponseBundle](StructureDefinition-DTR-QRBundle.html) profile.§ §spec-157^dtr-client^exchange:This Bundle **SHALL** include no more than one QuestionnaireResponse entry and it **SHALL** be the initial entry.§  §spec-158^dtr-client^exchange:The bundle **SHALL** also include any resources that are referenced by the QuestionnaireResponse as answerReference that are not already contained within the QuestionnaireResponse.§ This ensures that all necessary information is delivered without a need for subsequent queries.
+§spec-156^dtr-client^exchange:In those cases where a QuestionnaireResponse is to be used to convey information either to the payer or to downstream service providers, the DTR Client **SHALL** place the QuestionnaireResponse in a 'collection' Bundle complying with the [questionnaireResponseBundle](StructureDefinition-DTR-QRBundle.html) profile.§ §spec-157^dtr-client^exchange:This Bundle **SHALL** include no more than one QuestionnaireResponse entry and it **SHALL** be the initial entry.§  §spec-158^dtr-client^exchange:The bundle **SHALL** also include any resources that are referenced by the QuestionnaireResponse as answerReference that are not already contained within the QuestionnaireResponse.§ This ensures that all necessary information is delivered without a need for subsequent queries.  Resources referenced elsewhere in the QuestionnaireResponse, such as subject or author, do not need to be included in the bundle.
 
 <div markdown="1" class="notebox">
   <table style="border: none; margin-bottom: 0px;">
     <tr><td style="width: 72px; border: none"><img src="Note.png" style="float: left; width:18px; height:18px; margin: 0px;">&nbsp;<b><span style="color:maroon;">NOTE:</span></b></td>
       <td style="border: none"> 
-Only those resources directly referenced in the QuestionnaireResponse are included. If further references from a referenced resource are desired, the designer of the Questionnaire must ensure that these are also included as answers (possibly as hidden answers automatically populated by CQL within the Questionnaire).
+Only those resources directly referenced in the QuestionnaireResponse are included. If further references from a referenced resource are desired, the designer of the Questionnaire must ensure that these are also included as answers (possibly as read-only child answers automatically populated by CQL within the Questionnaire).  These need to be read-only rather than hidden to ensure clinicians are aware of all data being shared with the payer.
       </td></tr>
   </table>
 </div><br>
