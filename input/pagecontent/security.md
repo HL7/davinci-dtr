@@ -1,9 +1,15 @@
 <link rel="stylesheet" type="text/css" href="formatting.css" />
 
-Guidance and conformance expectations around privacy and security are provided by all three specifications this implementation guide relies on. §sec-1^dtr-client,dtr-server^exchange:Implementers **SHALL** adhere to any security and privacy rules defined by:§
+Guidance and conformance expectations around privacy and security are provided by all three specifications this implementation guide relies on. 
+
+§§sec-1^dtr-client,dtr-server^exchange:Implementers **SHALL** adhere to any security and privacy rules defined by:^
+  
+Implementers **SHALL** adhere to any security and privacy rules defined by:
 * FHIR Core: [Security & Privacy Module]({{site.data.fhir.path}}secpriv-module.html), [Security Principles]({{site.data.fhir.path}}security.html) and [Implementer's Checklist]({{site.data.fhir.path}}safety.html)
 * HRex: [Privacy & Security]({{site.data.fhir.ver.hrex}}/security.html)
 * SMART on FHIR: [SMART App Launch](http://www.hl7.org/fhir/smart-app-launch)
+
+§§
 
 ### DTR-specific considerations
 Any DTR SMART on FHIR application will have access to the scope of data authorized by the organization as appropriate for use by the app, accessible to the user, and potentially as authorized by the user. §sec-2^dtr-client,dtr-server^exchange:This scope granted **MAY** provide the SMART on FHIR application access to more data than is needed for the specific situation.§  For example, if Observation.read capabilities are needed, the app will have access to all observations for that patient. §sec-3^dtr-server^exchange:For compliance with HIPAA Minimum Necessary, the CQL included in payer-defined Questionnaires **SHALL** limit requests for information from the EHR's API to only items that are relevant to the documentation requirements for which DTR was launched (e.g., documentation requirements for a service that does require prior authorization).§
@@ -16,10 +22,14 @@ Any DTR SMART on FHIR application will have access to the scope of data authoriz
 
 §sec-9^dtr-server^exchange:Payer systems **SHALL** use information received during execution of the DTR [`$questionnaire-package`](OperationDefinition-questionnaire-package.html) operation solely for the purpose of satisfying the operation invoked, for audit, and to satisfy metric reporting needs.§
 
-§sec-10?^dtr-server^exchange:If a payer uses adaptive forms to gather information, the payer **SHALL NOT** persist or use the information shared as part of the [`$next-question`](http://hl7.org/fhir/uv/sdc/STU3/OperationDefinition-Questionnaire-next-question.html) operation for any purpose other than:§
+§§sec-10^dtr-server^exchange:If a payer uses adaptive forms to gather information, the payer **SHALL NOT** persist or use the information shared as part of the `$next-question` operation for any purpose other than:^
+
+If a payer uses adaptive forms to gather information, the payer **SHALL NOT** persist or use the information shared as part of the [`$next-question`](http://hl7.org/fhir/uv/sdc/STU3/OperationDefinition-Questionnaire-next-question.html) operation for any purpose other than:
 * Responding to the operation.
 * Retention of the fully completed QuestionnaireResponse to support a coverage determination made as part of the Questionnaire completion process.
 * Internal audit and metric calculation.
+
+§§
 
 <div markdown="1" class="notebox">
   <table style="border: none; margin-bottom: 0px;">
