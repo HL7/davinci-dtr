@@ -20,5 +20,5 @@ Some of the implementation expectations related to DTR are not conformance expec
 7.	Might have additional questions as long as they are clearly indicated as administrative and the option to suspend after the above questions are completed
 
 ### Additional Considerations
-* The 'SHOULD' conformance requirements [spec-12](specification.html#spec-12) and [spec-33](specification.html#spec-33) are likely to become a 'SHALL' in a future release of this specification.
+* The 'SHOULD' conformance requirements [spec-12](specification.html#spec-12a) and [spec-33](specification.html#spec-33a) are likely to become a 'SHALL' in a future release of this specification.
 </div>
