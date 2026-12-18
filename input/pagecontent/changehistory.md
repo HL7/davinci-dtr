@@ -5,7 +5,7 @@
 <p><b>Breaking changes:</b></p>
 <ul>
   <li>
-  <a href="https://jira.hl7.org/browse/FHIR-58058">FHIR-58058</a> (Correction) - Fixed the incorrect expectations around <c>containedReference</c> extension so that it appropriately appears on the Questionnaire.item element (<a href="StructureDefinition-containedReference.html">link</a>)
+  <a href="https://jira.hl7.org/browse/FHIR-58058">FHIR-58058</a> (Correction) - Fixed the incorrect expectations around 'containedReference' extension so that it appropriately appears on the 'Questionnaire.item' element (<a href="StructureDefinition-containedReference.html">link</a>)
   </li>
 
   <!-- 
@@ -21,7 +21,7 @@
 <p><b>Substantive changes:</b></p>
 <ul>
   <li>
-  <a href="https://jira.hl7.org/browse/FHIR-58065">FHIR-58065</a> (Clarification) - Corrected inconsistent guidance for <c>coverage-information</c> usages of 'coverage' and 'coverage-assertion-id' as primary key(<a href="specification.html#determinations-from-adaptive-forms">link</a>, <a href="specification.html#passing-dtr-questionnaireresponses-to-downstream-processes">link</a>)
+  <a href="https://jira.hl7.org/browse/FHIR-58065">FHIR-58065</a> (Clarification) - Corrected inconsistent guidance for 'coverage-information' usages of 'coverage' and 'coverage-assertion-id' as primary key(<a href="specification.html#determinations-from-adaptive-forms">link</a>, <a href="specification.html#passing-dtr-questionnaireresponses-to-downstream-processes">link</a>)
   </li> 
 
   <li>
@@ -34,19 +34,19 @@
 <p><b>Non-Substantive changes:</b></p>
 <ul>
   <li>
-  <a href="https://jira.hl7.org/browse/FHIR-56021">FHIR-56021</a> (Clarification) - Add sentence to explicitly state that additional referenced resources outside of <c>answer.valueReference</c> need not be included in the bundle (<a href="specification.html#passing-dtr-questionnaireresponses-to-downstream-processes">link</a>)
+  <a href="https://jira.hl7.org/browse/FHIR-56021">FHIR-56021</a> (Clarification) - Add sentence to explicitly state that additional referenced resources outside of 'answer.valueReference' need not be included in the bundle (<a href="specification.html#passing-dtr-questionnaireresponses-to-downstream-processes">link</a>)
   </li>
 
   <li>
-  <a href="https://jira.hl7.org/browse/FHIR-56077">FHIR-56077</a> (Clarification) - Changed three sentences to remove conformance verb MAY to generalize guidance as not conformance requirements (<a href="specification.html#ehr-to-app-connectivity">link</a>)
+  <a href="https://jira.hl7.org/browse/FHIR-56077">FHIR-56077</a> (Clarification) - Changed three sentences to remove conformance verb 'MAY' to generalize guidance as not conformance requirements (<a href="specification.html#ehr-to-app-connectivity">link</a>)
   </li>
 
   <li>
-  <a href="https://jira.hl7.org/browse/FHIR-56078">FHIR-56078</a> (Clarification) - Restructured sentence to eliminate conformance verb MAY (<a href="specification.html#appehr-to-payer-connectivity">link</a>)
+  <a href="https://jira.hl7.org/browse/FHIR-56078">FHIR-56078</a> (Clarification) - Restructured sentence to eliminate conformance verb 'MAY' (<a href="specification.html#appehr-to-payer-connectivity">link</a>)
   </li>
 
   <li>
-  <a href="https://jira.hl7.org/browse/FHIR-57621">FHIR-57621</a> (Clarification) - Corrected incorrect short description <c>Questionnaire.signatureRequired</c> to be 'Indicates a signature is needed' (<a href="StructureDefinition-dtr-base-questionnaire-definitions.html#Questionnaire.extension:signatureRequired">link</a>)
+  <a href="https://jira.hl7.org/browse/FHIR-57621">FHIR-57621</a> (Clarification) - Corrected incorrect short description 'Questionnaire.signatureRequired' to be 'Indicates a signature is needed' (<a href="StructureDefinition-dtr-base-questionnaire-definitions.html#Questionnaire.extension:signatureRequired">link</a>)
   </li>
 
   <li>
@@ -54,7 +54,7 @@
   </li>
 
   <li>
-  <a href="https://jira.hl7.org/browse/FHIR-58036">FHIR-58036</a> (Clarification) - Cleaned up inconsistent language about use of <c>coverage-information</c> extension on responses (<a href="specification.html#determinations-from-adaptive-forms">link</a>)
+  <a href="https://jira.hl7.org/browse/FHIR-58036">FHIR-58036</a> (Clarification) - Cleaned up inconsistent language about use of 'coverage-information' extension on responses (<a href="specification.html#determinations-from-adaptive-forms">link</a>)
   </li>
 
   <li>
@@ -62,15 +62,15 @@
   </li> 
 
   <li>
-  <a href="https://jira.hl7.org/browse/FHIR-58743">FHIR-58743</a> (Clarification) - Updated language for §spec-122 to better align expectations between standard and adaptive Questionnaires for canonical urls (<a href="specification.html#ci-c-spec-122">link</a>)
+  <a href="https://jira.hl7.org/browse/FHIR-58743">FHIR-58743</a> (Clarification) - Updated language for §spec-122 to better align expectations between standard and adaptive Questionnaires for canonical urls (<a href="specification.html#retrieving-questionnaire-packages">link</a>)
   </li> 
 
   <li>
-  <a href="https://jira.hl7.org/browse/FHIR-59401">FHIR-59401</a> (Clarification) - Provide clarifying guidance about invoking <c>$questionnaire-package</c> with launch context of multiple orders standalone (<a href="specification.html#launch-workflow">link</a>)
+  <a href="https://jira.hl7.org/browse/FHIR-59401">FHIR-59401</a> (Clarification) - Provide clarifying guidance about invoking '$questionnaire-package' with launch context of multiple orders standalone (<a href="specification.html#launch-workflow">link</a>)
   </li> 
 
   <li>
-  <a href="https://jira.hl7.org/browse/FHIR-59499">FHIR-59499</a> (Clarification) - Removed QuestionnaireResponse.source from list of required elements to display (<a href="confexpectations.html#ci-c-conf-5">link</a>)
+  <a href="https://jira.hl7.org/browse/FHIR-59499">FHIR-59499</a> (Clarification) - Removed QuestionnaireResponse.source from list of required elements to display (<a href="confexpectations.html#mustsupport">link</a>)
   </li> 
 
   <i>Technical Corrections:</i>
@@ -79,22 +79,22 @@
     <a href="https://jira.hl7.org/browse/FHIR-57249">FHIR-57249</a> (Correction) - Corrected broken cardinality due to base questionnaire derivation being wrong (<a href="StructureDefinition-dtr-base-questionnaire.html">link</a>, <a href="StructureDefinition-dtr-std-questionnaire.html">link</a>, <a href="StructureDefinition-dtr-questionnaire-adapt.html">link</a>)
     </li> 
     <li>
-    <a href="https://jira.hl7.org/browse/FHIR-58734">FHIR-58734</a> (Correction) - Reinstate the necessary <c>referenced</c> parameter which was accidentally dropped (<a href="OperationDefinition-questionnaire-package.html">link</a>, <a href="StructureDefinition-dtr-qpackage-input-parameters.html">link</a>)
+    <a href="https://jira.hl7.org/browse/FHIR-58734">FHIR-58734</a> (Correction) - Reinstate the necessary 'referenced' parameter which was accidentally dropped (<a href="OperationDefinition-questionnaire-package.html">link</a>, <a href="StructureDefinition-dtr-qpackage-input-parameters.html">link</a>)
     </li> 
     <li>
     <a href="https://jira.hl7.org/browse/FHIR-59051">FHIR-59051</a> (Correction) - Corrected links to point to Structured Data Capture 4.0.0 (<a href="specification.html">link</a>)
     </li>     
     <li>
-    <a href="https://jira.hl7.org/browse/FHIR-59228">FHIR-59228</a> (Correction) - Sliced <c>contained</c> on Questionnaire Response for Adaptive to allow more resources (<a href="">link</a>)
+    <a href="https://jira.hl7.org/browse/FHIR-59228">FHIR-59228</a> (Correction) - Sliced 'contained' on Questionnaire Response for Adaptive to allow more resources (<a href="StructureDefinition-dtr-questionnaireresponse-adapt.html">link</a>)
     </li> 
     <li>
-    <a href="https://jira.hl7.org/browse/FHIR-59498">FHIR-59498</a> (Correction) - Corrected reference from <c>QuestionnaireResponse.item.value</c> to <c>QuestionnaireResponse.item.answer.value</c> (<a href="confexpectations.html#mustsupport">link</a>)
+    <a href="https://jira.hl7.org/browse/FHIR-59498">FHIR-59498</a> (Correction) - Corrected reference from 'QuestionnaireResponse.item.value' to 'QuestionnaireResponse.item.answer.value' (<a href="confexpectations.html#mustsupport">link</a>)
     </li> 
     <li>
     <a href="https://jira.hl7.org/browse/FHIR-59546">FHIR-59546</a> (Correction) - Description mentioned QuestionnaireResponse when it should have been Questionnaire (<a href="OperationDefinition-DTR-Questionnaire-next-question.html#parameters">link</a>)
     </li> 
     <li>
-    <a href="https://jira.hl7.org/browse/FHIR-59971">FHIR-59971</a> (Correction) - Description for <c>questionnaireAdaptive</c> extension corrected to reflect profiled expectations (<a href="StructureDefinition-dtr-questionnaire-adapt-definitions.html#Questionnaire.extension:questionnaireAdaptive">link</a>)
+    <a href="https://jira.hl7.org/browse/FHIR-59971">FHIR-59971</a> (Correction) - Description for 'questionnaireAdaptive' extension corrected to reflect profiled expectations (<a href="StructureDefinition-dtr-questionnaire-adapt-definitions.html#Questionnaire.extension:questionnaireAdaptive">link</a>)
     </li> 
     <li>
     <a href="https://jira.hl7.org/browse/FHIR-60224">FHIR-60224</a> (Correction) - Removing outdated narrative regarding format of DTR Supported Payers information (<a href="specification.html#determination-of-payers-supported-by-a-dtr-app">link</a>)
