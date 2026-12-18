@@ -25,7 +25,7 @@ Description: "An example [QuestionnaireResponse](StructureDefinition-dtr-questio
 * item[=].item[=].answer[=].extension[=].extension[=].valueCode = #override
 * item[=].item[=].answer[=].extension[=].extension[+].url = "author"
 * item[=].item[=].answer[=].extension[=].extension[=].extension[0].url = "role"
-* item[=].item[=].answer[=].extension[=].extension[=].extension[=].valueCodeableConcept = http://nucc.org/provider-taxonomy#207Q00000X "Family Medicine Physician"
+* item[=].item[=].answer[=].extension[=].extension[=].extension[=].valueCodeableConcept = http://nucc.org/provider-taxonomy|26.1#207Q00000X "Family Medicine Physician"
 * item[=].item[=].answer[=].extension[=].extension[=].extension[+].url = "practitioner"
 * item[=].item[=].answer[=].extension[=].extension[=].extension[=].valueReference = Reference(PractitionerExample) "Dr. Jane Doe"
 
@@ -110,15 +110,16 @@ Description: "An example [QuestionnaireResponse](StructureDefinition-dtr-questio
 * item[=].item[=].answer[=].extension[=].extension[=].valueCode = #override
 * item[=].item[=].answer[=].extension[=].extension[+].url = "author"
 * item[=].item[=].answer[=].extension[=].extension[=].extension[0].url = "role"
-* item[=].item[=].answer[=].extension[=].extension[=].extension[=].valueCodeableConcept = http://nucc.org/provider-taxonomy#207Q00000X "Family Medicine Physician"
+* item[=].item[=].answer[=].extension[=].extension[=].extension[=].valueCodeableConcept = http://nucc.org/provider-taxonomy|26.1#207Q00000X "Family Medicine Physician"
 * item[=].item[=].answer[=].extension[=].extension[=].extension[+].url = "practitioner"
 * item[=].item[=].answer[=].extension[=].extension[=].extension[=].valueReference = Reference(PractitionerExample) "Dr. Jane Doe"
         // ===========================================================================================
 * item[=].item[+].linkId = "2.6"
 * item[=].item[=].text = "Record"
 * item[=].item[=].answer[0].valueReference = Reference(PatientExample) "Mr. Saul Moki"
-* item[=].item[=].answer[=].extension[0].url = "http://hl7.org/fhir/us/davinci-dtr/StructureDefinition/containedReference"
-* item[=].item[=].answer[=].extension[=].valueBoolean = false
+* item[=].item[=].answer[=].extension[+].url = "http://hl7.org/fhir/us/davinci-dtr/StructureDefinition/information-origin"
+* item[=].item[=].answer[=].extension[=].extension[0].url = "source"
+* item[=].item[=].answer[=].extension[=].extension[=].valueCode = #auto-client
 
 // ===========================================================================================
 * item[+].linkId = "3"
@@ -130,10 +131,6 @@ Description: "An example [QuestionnaireResponse](StructureDefinition-dtr-questio
 * item[=].item[=].answer[=].extension[+].url = "http://hl7.org/fhir/us/davinci-dtr/StructureDefinition/information-origin"
 * item[=].item[=].answer[=].extension[=].extension[0].url = "source"
 * item[=].item[=].answer[=].extension[=].extension[=].valueCode = #auto-client
-// * item[=].item[=].answer[+].valueCoding = http://snomed.info/sct#389087006 "Hypoxemia (disorder)"
-// * item[=].item[=].answer[=].extension[+].url = "http://hl7.org/fhir/us/davinci-dtr/StructureDefinition/information-origin"
-// * item[=].item[=].answer[=].extension[=].extension[0].url = "source"
-// * item[=].item[=].answer[=].extension[=].extension[=].valueCode = #auto-client
 
 * item[=].item[+].linkId = "3.2"
 * item[=].item[=].text = "Arterial oxygen saturation (Patient on room air while at rest and awake when tested)"

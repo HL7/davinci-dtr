@@ -3,10 +3,6 @@ InstanceOf: Questionnaire
 Description: "An example base questionnaire."
 Usage: #example
 * url = "http://hl7.org/fhir/us/davinci-dtr/dtr-questionnaire"
-// * version = "0.1.0"
-// * extension[0].url = "http://hl7.org/fhir/StructureDefinition/artifact-versionAlgorithm"
-// * extension[0].url = "http://hl7.org/fhir/5.0/StructureDefinition/extension-Questionnaire.versionAlgorithm[x]"
-// * extension[=].valueCoding = #SemVer
 * name = "DTRQuestionnaire"
 * title = "Simple Questionnaire"
 * status = #draft

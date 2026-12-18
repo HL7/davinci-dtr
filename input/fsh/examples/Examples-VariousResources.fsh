@@ -22,7 +22,7 @@ Usage: #example
 // *******************************************************************************************************************************
 Instance: ServiceRequestExample
 InstanceOf: http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-servicerequest
-Description: "Example of ServiceRequest used in the Home Oxygen Therapy (home-o2-questionnaireresponse) example"
+Description: "Example of ServiceRequest used in the Home Oxygen Therapy (home-o2-adaptive-questionnaireresponse) example"
 * meta.profile = "http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-servicerequest"
 * status = #active
 * intent = #original-order
@@ -70,7 +70,7 @@ Usage: #example
 * name.given = "Jane"
 * name.prefix = "Dr."
 * extension[0].url = "http://hl7.org/fhir/us/davinci-dtr/StructureDefinition/activeRole"
-* extension[=].valueCodeableConcept = 	http://nucc.org/provider-taxonomy#363A00000X "Physician Assistant"
+* extension[=].valueCodeableConcept = 	http://nucc.org/provider-taxonomy|26.1#363A00000X "Physician Assistant"
 
 // *******************************************************************************************************************************
 Instance: library-quick-model-definition

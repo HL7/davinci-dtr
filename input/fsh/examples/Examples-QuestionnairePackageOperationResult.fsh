@@ -7,12 +7,12 @@ Description: "An example of [DTRQuestionnairePackageOperation](OperationDefiniti
 * identifier.value = "urn:uuid:90404930-204a-4127-9c40-997b2ed7f767"
 * type = #collection
 * timestamp = "2023-04-20T00:00:00+05:00"
-* entry[questionnaire].fullUrl = "http://example.org/fhir/home-o2-adaptive-questionnaire"
+* entry[questionnaire].fullUrl = "https://example.org/fhir/Questionnaire/home-o2-adaptive-questionnaire"
 * entry[questionnaire].id = "home-o2-adaptive-questionnaire"
 * entry[questionnaire].resource = home-o2-adaptive-questionnaire
 
-* entry[questionnaireResponse].fullUrl = "http://example.org/fhir/home-o2-questionnaireresponse"
-* entry[questionnaireResponse].resource = home-o2-questionnaireresponse
+* entry[questionnaireResponse].fullUrl = "https://example.org/fhir/QuestionnaireResponse/home-o2-adaptive-questionnaireresponse"
+* entry[questionnaireResponse].resource = home-o2-adaptive-questionnaireresponse
 
 // ***********************************************************************************************************
 Instance: DTRQuestionnairePackageOperationResultComplex
@@ -23,9 +23,10 @@ Description: "An example of [DTRQuestionnairePackageOperation](OperationDefiniti
 * identifier.value = "urn:uuid:90404930-204a-4127-9c40-997b2ed7f767"
 * type = #collection
 * timestamp = "2023-04-20T00:00:00+05:00"
-* entry[questionnaire].fullUrl = "http://example.org/fhir/home-o2-adaptive-questionnaire"
+
+* entry[questionnaire].fullUrl = "https://example.org/fhir/Questionnaire/home-o2-adaptive-questionnaire"
 * entry[questionnaire].id = "home-o2-adaptive-questionnaire"
 * entry[questionnaire].resource = home-o2-adaptive-questionnaire
 
-* entry[questionnaireResponse].fullUrl = "http://example.org/fhir/home-o2-questionnaireresponse"
-* entry[questionnaireResponse].resource = home-o2-questionnaireresponse
+* entry[questionnaireResponse].fullUrl = "https://example.org/fhir/QuestionnaireResponse/home-o2-adaptive-questionnaireresponse"
+* entry[questionnaireResponse].resource = home-o2-adaptive-questionnaireresponse
