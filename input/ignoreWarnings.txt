@@ -4,7 +4,6 @@
 %The link 'http://hl7.org/fhir/uv/sdc/2025Jan/rendering.html%
 
 # 00a - These are issues are caused by the inter-version extensions pack and should be addressed in the next release of that package
-%The extension http://hl7.org/fhir/StructureDefinition/regex|5.3.0-ballot-tc1 is deprecated with the note: 'This was deprecated in favor of using a constraint on the element using FHIRPath, since constraints allow for the provision of a human readable message associated with the regex'%
 %The ImplementationGuide uses package hl7.fhir.uv.extensions.r4#5.3.0-ballot-tc1 released on 2025-08-03, but the most recent appropriate version%
 
 # 01 - Approved by Cross Group Projects WG:9/28/2023 https://confluence.hl7.org/display/CGP/2023-09-28+Cross-Group+Project+Workgroup+Call
@@ -30,41 +29,41 @@
 
 # 07 - Deprecated elements 
 %Reference to deprecated ValueSet http://hl7.org/fhir/5.0/ValueSet/jurisdiction|5.0.0%
-%StructureDefinition/DTR-QPackageBundle: StructureDefinition.snapshot.element[4].binding.extension[0]: The extension http://hl7.org/fhir/StructureDefinition/elementdefinition-maxValueSet|5.3.0-ballot-tc1 is deprecated with the note: 'Use additionalBinding extension or element instead%
-%StructureDefinition/dtr-base-questionnaire: Questionnaire.item.answerOption.extension: The extension http://hl7.org/fhir/StructureDefinition/ordinalValue|5.3.0-ballot-tc1 is deprecated with the note: 'Replaced %
 
 # 08 - This is for an example of a Parameters resource containing a DTR Bundle. It should not have it's own narrative.
 %Constraint failed: dom-6: 'A resource should have narrative for robust management%
   
 # 09 - See FHIR Product Manager's statement regarding this issue: https://chat.fhir.org/#narrow/channel/179252-IG-creation/topic/deprecated.20pattern.20slicing/near/482196925
 %For future compatibility, you could consider using type=value with a pattern[x] instead (if this is not an inherited slicing)
-   
-# 11 - Not necessary for the examples
-%could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/fhir-tools-ig/CodeSystem-ig-parameters.html#ig-parameters-auto-oid-root)
   
-# 12 - An example does exist within the IG as a contained resource in the QuestionnaireResponse for Adaptive
+# 11 - An example does exist within the IG as a contained resource in the QuestionnaireResponse for Adaptive
 INFORMATION: StructureDefinition.where(url = 'http://hl7.org/fhir/us/davinci-dtr/StructureDefinition/dtr-questionnaire-adapt'): The Implementation Guide contains no explicitly linked examples for this profile
+%The Implementation Guide contains no examples for this extension%
 
-# 13 - These versions are before we started detailed tracking of changes and there's little value in going back to document them now
+# 12 - These versions are before we started detailed tracking of changes and there's little value in going back to document them now
 %DA VINCI: The Change Log page (changehistory.html) does not include an h3 section for the version 1.1.0-ballot
 %DA VINCI: The Change Log page (changehistory.html) does not include an h3 section for the version 1.0.0
 %DA VINCI: The Change Log page (changehistory.html) does not include an h3 section for the version 0.2.0
 %DA VINCI: The Change Log page (changehistory.html) does not include an h3 section for the version 0.1.0
 %DA VINCI: The Change Log page (changehistory.html) does not include an h3 section for the version 1.1.0
 
-# 14 - Flagging conformance verbs that are not used as conformance language in the IG
-%FHIR-52804 - Change SHOULD to SHALL%
+# 13 - Flagging conformance verbs that are not used as conformance language in the IG
 %The html source contains the word 'SHALL' but it is not in a text phrase marked as a conformance clause: 'This implementation guide uses specific terminology such as SHALL, SHOULD, MAY to flag statements that have relevance for the evaluation of conformance with the guide. As well, profiles in this implementation guide make use of the mustSupport element. Base expectations for the intepretations of these terms are set in the FHIR core specification and general Da Vinci-wide expectations are defined in HRex%
 %The html source contains the word 'SHALL' but it is not in a text phrase marked as a conformance clause: 'Each of these IGs recommends a set of metrics that may be collected by each implementation to facilitate the evaluation of adoption, functionality, processes, and improved outcomes. While there is currently no requirement to aggregate these metrics, it is reasonable to believe that, in the future, interested entities (providers, payers, regulators, quality organization, certification agencies, states, etc.) will ask for these metrics to evaluate the ongoing automation of the supported processes and exchanges. While this guide will not require these metrics to be captured in this release, the authors strongly suggest each implementation should do so with the expectation that collection and dissemination of these metrics may become a requirement ('SHALL') in future versions of these IGs.%
 %The html source contains the word 'SHOULD' but it is not in a text phrase marked as a conformance clause: 'The 'SHOULD' conformance requirements spec-12 and spec-33 are likely to become a 'SHALL' in a future release of this specification.'%
 %The html source contains the word 'SHALL' but it is not in a text phrase marked as a conformance clause: 'The 'SHOULD' conformance requirements spec-12 and spec-33 are likely to become a 'SHALL' in a future release of this specification.'%
+%The html source contains the word 'SHALL NOT' but it is not in a text phrase marked as a conformance clause%
+%The html source contains the word 'MAY' but it is not in a text phrase marked as a conformance clause%
 
-# 15 - These are R5 resources, so we have to (and do) point to the R5 version
+# 14 - These are R5 resources, so we have to (and do) point to the R5 version
 WARNING: DA VINCI: The How to Read page (background.html) needs to include a reference to the http://hl7.org/fhir/R4/actordefinition.html because this IG uses the actordefinition resource.
 WARNING: DA VINCI: The How to Read page (background.html) needs to include a reference to the http://hl7.org/fhir/R4/requirements.html because this IG uses the requirements resource.
 
-# 16 - These have been confirmed as appropriate to not meet the slices for the profiles listed (either they're validated against a paremt profile with the extension defined in a child, or the coding is against the base binding rather than a slice binding)
+# 15 - These have been confirmed as appropriate to not meet the slices for the profiles listed (either they're validated against a paremt profile with the extension defined in a child, or the coding is against the base binding rather than a slice binding)
 INFORMATION: Bundle/DTRQuestionnairePackageOperationResultComplex: Bundle.entry[0].resource/*Questionnaire/home-o2-adaptive-questionnaire*/.extension[0]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/davinci-dtr/StructureDefinition/dtr-base-questionnaire|2.2.0 (this may not be a problem, but you should check that it's not intended to match a slice)
 INFORMATION: Bundle/DTRQuestionnairePackageOperationResultSimple: Bundle.entry[0].resource/*Questionnaire/home-o2-adaptive-questionnaire*/.extension[0]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/davinci-dtr/StructureDefinition/dtr-base-questionnaire|2.2.0 (this may not be a problem, but you should check that it's not intended to match a slice)
 %This element does not match any known slice defined in the profile http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-servicerequest|2.2.1 (this may not be a problem, but you should check that it's not intended to match a slice)%
+
+# 16 - Auto-generated Requirements object has an extension that the publisher can't find. Conformance table is still generated correctly. See https://chat.fhir.org/#narrow/channel/179252-IG-creation/topic/Error.20with.20auto-created.20narrative.20Requirements.20object/with/639889998
+%xtension url 'http://hl7.org/fhir/6.0/StructureDefinition/extension-Requirements.actor.key' is not valid (invalid Version '6.0')%
 
