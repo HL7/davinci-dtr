@@ -1,0 +1,4 @@
+<link rel="stylesheet" type="text/css" href="formatting.css" />
+<!--- Text entered into this file will appear at the top of the profiles page before the Formal Views of the profile content. -->
+### Usage
+If both orders and a context id are present, then the context id can be used to link to additional information retrieved during CRD and to expedite re-processing of which Questionnaires are needed.  §prof-1^dtr-server^exchange:However, the system should check that the passed orders are the same as was processed at CRD time before presuming that the questionnaires needed will be the same and if the orders have changed, or there's a possibility that the rules governing which Questionnaires are needed might have changed, the system **SHOULD** re-check to determine the needed Questionnaires.§  If specific Questionnaires are requested as part of the DTR invocation, such additional checking is not expected.
