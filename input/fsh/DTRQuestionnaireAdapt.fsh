@@ -2,8 +2,9 @@ Profile: DTRQuestionnaireAdapt
 Parent: dtr-base-questionnaire
 Id: dtr-questionnaire-adapt
 Title: "DTR Questionnaire for adaptive form"
-Description: "The DTR Adaptive Questionnaire is used to represent an adaptive Questionnaire when actually filling out a QuestionnaireResponse.
-NOTE: This profile does not realistically need the `questionnaireAdaptive` extension, but will remain intact due to potential impacts on Structured Data Capture (SDC) requirements.  (Efforts will be made in an attempt to get the SDC requirements on this extension loosened in a future release)"
+Description: "The DTR Adaptive Questionnaire is used to represent an adaptive Questionnaire when actually filling out a QuestionnaireResponse.<br/>
+  
+**NOTE**: This profile does not realistically need the `questionnaireAdaptive` extension, but will remain intact due to potential impacts on Structured Data Capture (SDC) requirements.  (Efforts will be made in an attempt to get the SDC requirements on this extension loosened in a future release)"
 
 * ^meta.versionId = "1"
 * ^text.status = #additional
