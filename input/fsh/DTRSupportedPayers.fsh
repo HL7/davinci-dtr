@@ -1,6 +1,6 @@
 Profile: DTRSupportedPayers
 Parent: List
-Id: dtr-supported-Payers
+Id: dtr-supported-payers
 Title: "DTR Supported Payers"
 Description: "A listing of payer organizations currently supported by the DTR app."
 
