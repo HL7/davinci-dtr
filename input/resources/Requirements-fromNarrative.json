@@ -19,6 +19,10 @@
       },
       {
         "url" : "http://hl7.org/fhir/StructureDefinition/structuredefinition-conformance-derivedFrom",
+        "valueCanonical" : "http://hl7.org/fhir/us/davinci-dtr/ImplementationGuide/hl7.fhir.us.davinci-dtr|2.2.0"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/structuredefinition-conformance-derivedFrom",
         "valueCanonical" : "http://hl7.org/fhir/us/davinci-dtr/ImplementationGuide/hl7.fhir.us.davinci-dtr"
       }]
     }
@@ -564,9 +568,8 @@
       "valueId" : "dtr-client"
     }],
     "key" : "oper-6",
-    "label" : "NOTE:  The alignment and correlation of questionnaire and operationOutcome occurences SHALL meet the following expectations:",
     "conformance" : ["SHALL"],
-    "requirement" : "**NOTE:** The alignment and correlation of `questionnaire` and `operationOutcome` occurences **SHALL** meet the following expectations:\r\n\r\n* The number of `questionnaire` and `operationOutcome` repetitions will be the same.\r\n* The first `questionnaire` will correspond to the first `operationOutcome`, the second `questionnaire` to the second `operationOutcome`, and so on.\r\n* Systems cannot expect any specific relative ordering between `questionnaire` and `operationOutcome` - It could be all questionnaires first, then all operation outcomes, vice versa, or intermingled."
+    "requirement" : "The operation **SHALL** take as input the Coverage resource(s) identifying the member and the type(s) of Coverage for which additional information is needed and at least one of:"
   },
   {
     "extension" : [{
@@ -839,6 +842,26 @@
     "conformance" : ["SHALL"],
     "conditionality" : true,
     "requirement" : "When resuming a work in progress questionnaire response the DTR client **SHALL** invoke the operation with the timestamp to see if the questionnaire package has changed since it was last retrieved, presuming that the `QuestionnaireResponse.meta.lastUpdated` element corresponds to the last package retrieval time."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementcategory",
+      "valueCodeableConcept" : {
+        "coding" : [{
+          "system" : "http://hl7.org/fhir/us/davinci-dtr/CodeSystem/dtr-conformance-statement-categories",
+          "code" : "exchange",
+          "display" : "exchange"
+        }]
+      }
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "dtr-client"
+    }],
+    "key" : "oper-21",
+    "label" : "NOTE:  The alignment and correlation of questionnaire and operationOutcome occurences SHALL meet the following expectations:",
+    "conformance" : ["SHALL"],
+    "requirement" : "**NOTE:** The alignment and correlation of `questionnaire` and `operationOutcome` occurences **SHALL** meet the following expectations:\r\n\r\n* The number of `questionnaire` and `operationOutcome` repetitions will be the same.\r\n* The first `questionnaire` will correspond to the first `operationOutcome`, the second `questionnaire` to the second `operationOutcome`, and so on.\r\n* Systems cannot expect any specific relative ordering between `questionnaire` and `operationOutcome` - It could be all questionnaires first, then all operation outcomes, vice versa, or intermingled."
   },
   {
     "extension" : [{
