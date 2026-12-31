@@ -1,6 +1,6 @@
 // =========================================================================================
 Instance: SupportedPayers
-InstanceOf: dtr-supported-Payers
+InstanceOf: dtr-supported-payers
 Description: "An instance of Supported Payers list used in the example resources."
 Usage: #example
 * contained[0] = Payer1
