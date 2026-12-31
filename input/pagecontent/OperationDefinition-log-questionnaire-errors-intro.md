@@ -5,7 +5,7 @@
 
 §oper-2^dtr-client^exchange:The input OperationOutcome resource **SHOULD** include information on the DTR application identity and version, date-time with time-zone offset, as well as the provider endpoint during which the error occurred, and it **SHALL NOT** contain information about the response or information retrieved from FHIR APIs that could potentially include PHI.§  §oper-3^dtr-client^exchange:The Questionnaire reference **SHOULD** be version-specific.§
 
-§§oper-4^dtr-client^exchange:NOTE:  The alignment and correlation of `questionnaire` and `operationOutcome` occurences SHALL meet the following expectations:^ 
+§§oper-6^dtr-client^exchange:NOTE:  The alignment and correlation of `questionnaire` and `operationOutcome` occurences SHALL meet the following expectations:^ 
 
 **NOTE:**  The alignment and correlation of `questionnaire` and `operationOutcome` occurences **SHALL** meet the following expectations:
 * The number of `questionnaire` and `operationOutcome` repetitions will be the same.
