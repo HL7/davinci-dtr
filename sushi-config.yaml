@@ -24,9 +24,9 @@ jurisdiction: urn:iso:std:iso:3166#US
 parameters:
   excludettl: true
   show-inherited-invariants: false
+  path-expansion-params: 'Parameters-expansion-parameters-us-dtr.json'  #path is relative to [base]/fsh-generated/resources
   requirements-category-vs: "http://hl7.org/fhir/us/davinci-dtr/ValueSet/cs-categories"
   auto-oid-root: 2.16.840.1.113883.4.642.40.22
-  path-expansion-params: 'Parameters-expansion-parameters-us-dtr.json'  #path is relative to [base]/fsh-generated/resources
   apply-publisher: true
   apply-contact: true
   globals-in-artifacts: true
@@ -68,7 +68,7 @@ dependencies:
       Defines common conformance rules across all Da Vinci IGs, as well as additional constraints and profiles beyond U.S. Core
   hl7.fhir.uv.extensions.r4:
     id: r5ext
-    version: 5.3.0-ballot-tc1
+    version: 5.4.1
     uri: http://hl7.org/fhir/extensions/ImplementationGuide/hl7.fhir.uv.extensions
     reason: |
       Makes available certain R5 elements for use as part of this R4 IG
