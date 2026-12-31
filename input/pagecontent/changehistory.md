@@ -73,6 +73,10 @@
   <a href="https://jira.hl7.org/browse/FHIR-59499">FHIR-59499</a> (Clarification) - Removed QuestionnaireResponse.source from list of required elements to display (<a href="confexpectations.html#mustsupport">link</a>)
   </li> 
 
+  <li>
+  <a href="">FHIR-</a> (Clarification) - aaaaa (<a href="">link</a>)
+  </li> 
+
   <i>Technical Corrections:</i>
   <ul>
     <li>
@@ -162,7 +166,7 @@
   </li>
 
   <li>
-  <a href="https://jira.hl7.org/browse/FHIR-52320">FHIR-52320</a> - Use a List profile instead of a logical model for supported payers (<a href="StructureDefinition-dtr-supported-Payers.html">link</a>)
+  <a href="https://jira.hl7.org/browse/FHIR-52320">FHIR-52320</a> - Use a List profile instead of a logical model for supported payers (<a href="StructureDefinition-dtr-supported-payers.html">link</a>)
   </li>
 
   <li>
