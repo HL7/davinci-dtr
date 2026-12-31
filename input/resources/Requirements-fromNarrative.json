@@ -2621,7 +2621,7 @@
     }],
     "key" : "spec-102",
     "conformance" : ["SHALL"],
-    "requirement" : "This listing of Payers **SHALL** conform to the [DTR Supported Payers](StructureDefinition-dtr-supported-Payers.html) profile also published in this IG."
+    "requirement" : "This listing of Payers **SHALL** conform to the [DTR Supported Payers](StructureDefinition-dtr-supported-payers.html) profile also published in this IG."
   },
   {
     "extension" : [{
