@@ -15,6 +15,10 @@
       },
       {
         "url" : "http://hl7.org/fhir/StructureDefinition/structuredefinition-conformance-derivedFrom",
+        "valueCanonical" : "http://hl7.org/fhir/us/davinci-dtr/ImplementationGuide/hl7.fhir.us.davinci-dtr|2.2.0"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/structuredefinition-conformance-derivedFrom",
         "valueCanonical" : "http://hl7.org/fhir/us/davinci-dtr/ImplementationGuide/hl7.fhir.us.davinci-dtr"
       }]
     }
@@ -560,8 +564,9 @@
       "valueId" : "dtr-client"
     }],
     "key" : "oper-6",
+    "label" : "NOTE:  The alignment and correlation of questionnaire and operationOutcome occurences SHALL meet the following expectations:",
     "conformance" : ["SHALL"],
-    "requirement" : "The operation **SHALL** take as input the Coverage resource(s) identifying the member and the type(s) of Coverage for which additional information is needed and at least one of:"
+    "requirement" : "**NOTE:** The alignment and correlation of `questionnaire` and `operationOutcome` occurences **SHALL** meet the following expectations:\r\n\r\n* The number of `questionnaire` and `operationOutcome` repetitions will be the same.\r\n* The first `questionnaire` will correspond to the first `operationOutcome`, the second `questionnaire` to the second `operationOutcome`, and so on.\r\n* Systems cannot expect any specific relative ordering between `questionnaire` and `operationOutcome` - It could be all questionnaires first, then all operation outcomes, vice versa, or intermingled."
   },
   {
     "extension" : [{
